@@ -90,7 +90,19 @@
       to { background-position: 200% center; }
     }
 
-    /* Fixed Global Canvases */
+    /* Fixed Global Canvases & Tactile Paper Grain */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 880;
+      opacity: 0.028;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
     #petals-canvas {
       position: fixed;
       inset: 0;
@@ -99,6 +111,125 @@
       pointer-events: none;
       z-index: 900;
       transform: translateZ(0);
+    }
+
+    /* Floating Translucent Ivory Pill Navbar */
+    .floating-nav {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 940;
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 1.4vw, 14px);
+      padding: 6px 8px 6px 14px;
+      border-radius: 999px;
+      background: rgba(250, 246, 240, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 10px 30px rgba(74, 18, 29, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s var(--ease-luxury), transform 0.55s var(--ease-luxury);
+      max-width: calc(100vw - 28px);
+    }
+
+    .floating-nav.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .nav-monogram {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      color: var(--wine);
+      text-decoration: none;
+      white-space: nowrap;
+      padding-right: 8px;
+      border-right: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(4px, 1.2vw, 12px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--wine);
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(74, 18, 29, 0.22);
+      transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(74, 18, 29, 0.3);
+    }
+
+    @media (max-width: 767px) {
+      .floating-nav {
+        left: 14px;
+        transform: translateX(0) translateY(-16px);
+        max-width: calc(100vw - 80px);
+        padding: 5px 6px 5px 11px;
+        gap: 6px;
+      }
+      .floating-nav.visible {
+        transform: translateX(0) translateY(0);
+      }
+      .nav-monogram {
+        font-size: 0.84rem;
+        padding-right: 6px;
+      }
+      .nav-link {
+        font-size: 0.6rem;
+        padding: 4px 5px;
+        letter-spacing: 0.07em;
+      }
+      .nav-cta {
+        padding: 6px 10px;
+        font-size: 0.58rem;
+      }
     }
 
     /* Floating Music Toggle Button */
@@ -411,7 +542,8 @@
     section.page-section {
       position: relative;
       width: 100%;
-      padding: clamp(48px, 7.5vh, 96px) clamp(14px, 4vw, 28px);
+      padding: clamp(56px, 7.5vh, 96px) clamp(14px, 4vw, 28px);
+      scroll-margin-top: 68px;
       overflow: hidden;
       contain: layout style;
     }
@@ -422,6 +554,30 @@
       margin: 0 auto;
       position: relative;
       z-index: 2;
+    }
+
+    .chapter-badge {
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(250, 246, 240, 0.72);
+      font-size: clamp(0.6rem, 1.6vw, 0.68rem);
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin: 0 auto 10px;
+    }
+
+    .chapter-badge--light {
+      background: rgba(74, 18, 29, 0.45);
+      border-color: rgba(212, 175, 55, 0.5);
+      color: var(--gold-light);
     }
 
     .section-kicker {
@@ -469,7 +625,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(24px, 5vh, 48px) clamp(14px, 4vw, 24px);
+      padding: clamp(74px, 9vh, 96px) clamp(14px, 4vw, 24px) clamp(28px, 5vh, 48px);
       background-color: var(--ivory);
     }
 
@@ -504,12 +660,12 @@
       width: 100%;
       max-width: 680px;
       margin: 0 auto;
-      padding: clamp(22px, 4.5vw, 48px) clamp(16px, 4vw, 42px);
-      background: rgba(253, 251, 247, 0.92);
+      padding: clamp(28px, 5vw, 52px) clamp(16px, 4vw, 42px) clamp(24px, 4.5vw, 44px);
+      background: rgba(253, 251, 247, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid var(--gold-muted);
-      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      border-radius: 18px;
       box-shadow: var(--shadow-luxury);
       text-align: center;
     }
@@ -518,8 +674,17 @@
       content: '';
       position: absolute;
       inset: 8px;
-      border: 1px solid rgba(197, 160, 89, 0.45);
-      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* Jharokha / Mughal Archway Accent */
+    .jharokha-crest {
+      display: block;
+      width: min(260px, 72%);
+      height: auto;
+      margin: -6px auto 10px;
       pointer-events: none;
     }
 
@@ -769,37 +934,70 @@
       margin-bottom: 22px;
     }
 
-    /* Countdown */
+    /* Radial / Circular Countdown Rings */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: clamp(6px, 2vw, 12px);
-      max-width: 460px;
-      margin: 0 auto 22px;
+      gap: clamp(8px, 2vw, 14px);
+      max-width: 480px;
+      margin: 0 auto 24px;
     }
 
-    .countdown-box {
-      background: var(--ivory);
-      border: 1px solid rgba(197, 160, 89, 0.65);
-      border-radius: 12px;
-      padding: clamp(10px, 2.5vw, 14px) 4px;
-      box-shadow: 0 6px 16px rgba(110, 31, 47, 0.07);
+    .countdown-dial {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fffefb 0%, var(--ivory) 100%);
+      box-shadow: 0 8px 20px rgba(110, 31, 47, 0.08), inset 0 0 0 1px rgba(212, 175, 55, 0.2);
+    }
+
+    .countdown-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .countdown-ring-track {
+      fill: none;
+      stroke: rgba(212, 175, 55, 0.22);
+      stroke-width: 2.5;
+    }
+
+    .countdown-ring-fill {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 2.75;
+      stroke-linecap: round;
+      stroke-dasharray: 263.89;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.6s var(--ease-luxury);
     }
 
     .countdown-num {
+      position: relative;
+      z-index: 1;
       font-family: var(--font-serif);
-      font-size: clamp(1.2rem, 4.2vw, 1.9rem);
+      font-size: clamp(1.15rem, 3.8vw, 1.75rem);
       font-weight: 700;
       color: var(--wine);
-      line-height: 1.1;
+      line-height: 1.05;
     }
 
     .countdown-label {
-      font-size: clamp(0.58rem, 1.6vw, 0.68rem);
-      letter-spacing: 0.12em;
+      position: relative;
+      z-index: 1;
+      font-size: clamp(0.52rem, 1.4vw, 0.64rem);
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold-dark);
-      margin-top: 4px;
+      margin-top: 3px;
       font-weight: 600;
     }
 
@@ -848,10 +1046,46 @@
     }
 
     /* ============================================================
-       PAGE 4: WEDDING FUNCTIONS (3D SWIPEABLE CAROUSEL)
+       PAGE 4: WEDDING FUNCTIONS (TABBED + 3D SWIPEABLE CAROUSEL)
        ============================================================ */
     #page-functions {
       background: linear-gradient(180deg, var(--ivory) 0%, var(--blush) 100%);
+    }
+
+    .fn-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 660px;
+      margin: 0 auto 18px;
+    }
+
+    .fn-tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(253, 251, 247, 0.85);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: clamp(0.66rem, 1.8vw, 0.74rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-luxury);
+    }
+
+    .fn-tab-btn:hover {
+      border-color: var(--gold);
+      color: var(--wine);
+    }
+
+    .fn-tab-btn.active {
+      background: linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%);
+      color: var(--gold-light);
+      border-color: var(--gold);
+      box-shadow: 0 6px 16px rgba(74, 18, 29, 0.22);
     }
 
     .carousel-3d-wrap {
@@ -875,7 +1109,7 @@
       position: absolute;
       inset: 0;
       background: var(--ivory-soft);
-      border: 1.5px solid var(--gold-muted);
+      border: 1px solid rgba(212, 175, 55, 0.65);
       border-radius: 20px;
       padding: clamp(20px, 4vw, 30px) clamp(16px, 4vw, 24px);
       box-shadow: var(--shadow-luxury);
@@ -898,7 +1132,7 @@
       content: '';
       position: absolute;
       inset: 9px;
-      border: 1px solid rgba(197, 160, 89, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.3);
       border-radius: 13px;
       pointer-events: none;
     }
@@ -1019,7 +1253,7 @@
     }
 
     /* ============================================================
-       PAGE 5: OUR STORY (PHOTO GALLERY)
+       PAGE 5: OUR STORY (POLAROID-TILT PHOTO GALLERY)
        ============================================================ */
     #page-gallery {
       background: var(--ivory);
@@ -1035,11 +1269,26 @@
 
     .gallery-shell:active { cursor: grabbing; }
 
+    .gallery-polaroid {
+      padding: clamp(10px, 2.2vw, 16px) clamp(10px, 2.2vw, 16px) clamp(18px, 3vw, 26px);
+      background: var(--ivory-soft);
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      border-radius: 20px;
+      box-shadow: 0 22px 52px rgba(74, 18, 29, 0.16), 0 4px 14px rgba(197, 160, 89, 0.12);
+      transform: rotate(-1.25deg);
+      transition: transform 0.55s var(--ease-luxury), box-shadow 0.55s var(--ease-luxury);
+    }
+
+    .gallery-shell:hover .gallery-polaroid,
+    .gallery-shell:focus-within .gallery-polaroid {
+      transform: rotate(0deg);
+      box-shadow: 0 28px 60px rgba(74, 18, 29, 0.2), 0 6px 18px rgba(197, 160, 89, 0.18);
+    }
+
     .gallery-viewport {
       overflow: hidden;
-      border-radius: 18px;
-      border: 2px solid var(--gold-muted);
-      box-shadow: var(--shadow-luxury);
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
       background: var(--wine-deep);
       position: relative;
     }
@@ -1179,10 +1428,11 @@
     }
 
     .venue-card {
+      position: relative;
       max-width: 900px;
       margin: 0 auto;
       background: var(--ivory-soft);
-      border: 1.5px solid var(--gold-muted);
+      border: 1px solid rgba(212, 175, 55, 0.6);
       border-radius: 20px;
       padding: clamp(22px, 4.5vw, 40px);
       box-shadow: var(--shadow-luxury);
@@ -1191,6 +1441,15 @@
       gap: 24px;
       align-items: center;
       text-align: center;
+    }
+
+    .venue-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 13px;
+      pointer-events: none;
     }
 
     .venue-name {
@@ -1213,14 +1472,23 @@
       position: relative;
       display: block;
       width: 100%;
-      height: clamp(200px, 32vh, 250px);
-      border-radius: 14px;
-      border: 1.5px solid var(--gold-muted);
+      height: clamp(210px, 34vh, 265px);
+      border-radius: 140px 140px 16px 16px;
+      border: 1.5px solid rgba(212, 175, 55, 0.7);
       overflow: hidden;
       background: linear-gradient(135deg, #f6efe3 0%, #efe1cc 100%);
       text-decoration: none;
-      box-shadow: inset 0 0 24px rgba(197, 160, 89, 0.22);
+      box-shadow: inset 0 0 28px rgba(197, 160, 89, 0.24), 0 12px 28px rgba(74, 18, 29, 0.1);
       transition: transform 0.3s var(--ease-luxury);
+    }
+
+    .map-illustrated-card::after {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 134px 134px 10px 10px;
+      pointer-events: none;
     }
 
     .map-illustrated-card:hover {
@@ -1274,57 +1542,99 @@
     }
 
     /* ============================================================
-       PAGE 8: CLOSING PAGE
+       PAGE 8: DEEP WINE COLOPHON CLOSING BAND
        ============================================================ */
     #page-closing {
-      background: linear-gradient(180deg, var(--ivory) 0%, var(--blush) 100%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(139, 43, 63, 0.52) 0%, transparent 65%),
+        linear-gradient(170deg, var(--wine) 0%, var(--wine-deep) 100%);
+      color: var(--ivory);
       text-align: center;
-      padding: clamp(56px, 9vh, 110px) 16px;
+      padding: clamp(60px, 9.5vh, 114px) 16px;
       position: relative;
     }
 
     .closing-box {
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto;
-      padding: clamp(28px, 5vw, 44px) clamp(18px, 4vw, 32px);
-      border: 1.5px solid var(--gold-muted);
-      border-radius: 20px;
-      background: rgba(253, 251, 247, 0.88);
-      box-shadow: var(--shadow-luxury);
+      padding: clamp(32px, 5.5vw, 52px) clamp(20px, 4vw, 38px);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 22px;
+      background: rgba(74, 18, 29, 0.54);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.36);
       position: relative;
+    }
+
+    .closing-box::before {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .colophon-crest {
+      width: clamp(68px, 14vw, 84px);
+      height: clamp(68px, 14vw, 84px);
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.22), rgba(74, 18, 29, 0.85));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 3.2vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.14), 0 10px 24px rgba(0, 0, 0, 0.28);
     }
 
     .closing-headline {
       font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 4.2vw, 2.1rem);
+      font-size: clamp(1.35rem, 4.2vw, 2.05rem);
       font-weight: 700;
-      color: var(--wine);
-      letter-spacing: 0.04em;
-      margin: 14px 0 16px;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+      margin: 10px 0 12px;
       line-height: 1.3;
+    }
+
+    .closing-thankyou {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.86rem, 2.4vw, 1rem);
+      color: var(--blush);
+      max-width: 460px;
+      margin: 0 auto 14px;
+      line-height: 1.6;
     }
 
     .closing-couple {
       font-family: var(--font-serif);
-      font-size: clamp(1.65rem, 5.2vw, 2.5rem);
+      font-size: clamp(1.7rem, 5.2vw, 2.5rem);
       font-weight: 600;
-      color: var(--wine);
+      color: var(--ivory);
       margin-bottom: 8px;
     }
 
     .closing-families {
-      font-size: clamp(0.78rem, 2.2vw, 0.92rem);
-      letter-spacing: 0.14em;
+      font-size: clamp(0.76rem, 2.2vw, 0.9rem);
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--gold-dark);
+      color: var(--gold);
       font-weight: 600;
       margin-bottom: 12px;
     }
 
     .closing-footer-date {
       font-size: 0.82rem;
-      color: var(--text-muted);
-      letter-spacing: 0.12em;
+      color: rgba(250, 246, 240, 0.78);
+      letter-spacing: 0.14em;
     }
 
     /* Toast Notification */
@@ -1398,6 +1708,22 @@
   <audio id="bg-music" loop preload="auto">
     <source src="./song.mp3" type="audio/mpeg" />
   </audio>
+
+  <!-- Tactile Cotton-Paper Grain Overlay -->
+  <div class="paper-grain-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Translucent Ivory Pill Navbar (revealed after opening book) -->
+  <nav id="floating-nav" class="floating-nav" aria-label="Invitation sections">
+    <a href="#page-invitation" class="nav-monogram">S &amp; M</a>
+    <div class="nav-links">
+      <a href="#page-invitation" class="nav-link active" data-section="page-invitation">Invitation</a>
+      <a href="#page-scroll" class="nav-link" data-section="page-scroll">Date</a>
+      <a href="#page-functions" class="nav-link" data-section="page-functions">Functions</a>
+      <a href="#page-gallery" class="nav-link" data-section="page-gallery">Story</a>
+      <a href="#page-venue" class="nav-link" data-section="page-venue">Venue</a>
+    </div>
+    <a href="#page-venue" class="nav-cta">Directions</a>
+  </nav>
 
   <!-- Floating Gold Music Toggle -->
   <button id="music-toggle" class="music-toggle" type="button" aria-label="Toggle wedding music" title="Play / Pause Music">
@@ -1504,6 +1830,17 @@
       <div class="invitation-backdrop-wash" aria-hidden="true"></div>
 
       <div class="invitation-card" id="invite-card">
+        <!-- Mughal Jharokha Archway Crest -->
+        <svg class="jharokha-crest invite-stagger" viewBox="0 0 260 44" fill="none" aria-hidden="true">
+          <path d="M10 40 C48 40 66 26 86 22 C102 18 118 12 130 4 C142 12 158 18 174 22 C194 26 212 40 250 40" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M36 40 C66 40 82 30 98 26 C110 23 122 18 130 12 C138 18 150 23 162 26 C178 30 194 40 224 40" stroke="#C5A059" stroke-width="0.9" stroke-opacity="0.65" stroke-linecap="round"/>
+          <circle cx="130" cy="4" r="2.6" fill="#D4AF37"/>
+          <circle cx="86" cy="22" r="1.8" fill="#C5A059"/>
+          <circle cx="174" cy="22" r="1.8" fill="#C5A059"/>
+        </svg>
+
+        <div class="chapter-badge invite-stagger">I &middot; The Invitation</div>
+
         <p class="auspicious-header invite-stagger">
           || श्री गजानन प्रसन्न || श्री व्यंकटेश प्रसन्न || श्री चंद्रला परमेश्वरी प्रसन्न ||
         </p>
@@ -1548,10 +1885,16 @@
     <!-- PAGE 3: INTERACTIVE SAVE THE DATE SCROLL -->
     <section id="page-scroll" class="page-section">
       <div class="container gsap-reveal">
+        <div class="chapter-badge">II &middot; Save The Date</div>
         <p class="section-kicker">Save The Date</p>
         <h2 class="section-title">The Auspicious Muhurat</h2>
         <div class="ornate-divider">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#C5A059" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
+            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
+            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
+            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
         </div>
 
         <div id="royal-scroll" class="royal-scroll-wrap">
@@ -1567,21 +1910,37 @@
               <div class="muhurat-pill">Muhurat: 12:34 PM (दुपारी १२ वा. ३४ मि.)</div>
 
               <div class="countdown-grid" aria-label="Wedding Countdown">
-                <div class="countdown-box">
+                <div class="countdown-dial">
+                  <svg class="countdown-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="countdown-ring-track" cx="50" cy="50" r="42"></circle>
+                    <circle class="countdown-ring-fill" id="cd-ring-days" cx="50" cy="50" r="42"></circle>
+                  </svg>
                   <div class="countdown-num" id="cd-days">00</div>
                   <div class="countdown-label">Days</div>
                 </div>
-                <div class="countdown-box">
+                <div class="countdown-dial">
+                  <svg class="countdown-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="countdown-ring-track" cx="50" cy="50" r="42"></circle>
+                    <circle class="countdown-ring-fill" id="cd-ring-hours" cx="50" cy="50" r="42"></circle>
+                  </svg>
                   <div class="countdown-num" id="cd-hours">00</div>
                   <div class="countdown-label">Hours</div>
                 </div>
-                <div class="countdown-box">
+                <div class="countdown-dial">
+                  <svg class="countdown-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="countdown-ring-track" cx="50" cy="50" r="42"></circle>
+                    <circle class="countdown-ring-fill" id="cd-ring-mins" cx="50" cy="50" r="42"></circle>
+                  </svg>
                   <div class="countdown-num" id="cd-mins">00</div>
-                  <div class="countdown-label">Mins</div>
+                  <div class="countdown-label">Minutes</div>
                 </div>
-                <div class="countdown-box">
+                <div class="countdown-dial">
+                  <svg class="countdown-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="countdown-ring-track" cx="50" cy="50" r="42"></circle>
+                    <circle class="countdown-ring-fill" id="cd-ring-secs" cx="50" cy="50" r="42"></circle>
+                  </svg>
                   <div class="countdown-num" id="cd-secs">00</div>
-                  <div class="countdown-label">Secs</div>
+                  <div class="countdown-label">Seconds</div>
                 </div>
               </div>
 
@@ -1616,10 +1975,23 @@
     <!-- PAGE 4: WEDDING FUNCTIONS (3D SWIPEABLE CAROUSEL) -->
     <section id="page-functions" class="page-section">
       <div class="container gsap-reveal">
+        <div class="chapter-badge">III &middot; Celebrations</div>
         <p class="section-kicker">Celebrations</p>
         <h2 class="section-title">Wedding Functions</h2>
         <div class="ornate-divider">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#C5A059" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
+            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
+            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
+            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="fn-tabs" id="fn-tabs" role="tablist" aria-label="Select wedding function">
+          <button type="button" class="fn-tab-btn active" role="tab" aria-selected="true" data-fn-index="0">Haldi</button>
+          <button type="button" class="fn-tab-btn" role="tab" aria-selected="false" data-fn-index="1">Sangeet &amp; Mehendi</button>
+          <button type="button" class="fn-tab-btn" role="tab" aria-selected="false" data-fn-index="2">Baraat &amp; Vivah</button>
+          <button type="button" class="fn-tab-btn" role="tab" aria-selected="false" data-fn-index="3">Reception</button>
         </div>
 
         <div class="carousel-3d-wrap" id="fn-carousel">
@@ -1781,13 +2153,20 @@
     <!-- PAGE 5: OUR STORY (PHOTO GALLERY) -->
     <section id="page-gallery" class="page-section">
       <div class="container gsap-reveal">
+        <div class="chapter-badge">IV &middot; Our Story</div>
         <p class="section-kicker">Cherished Moments</p>
         <h2 class="section-title">Our Story</h2>
         <div class="ornate-divider">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#C5A059" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
+            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
+            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
+            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
         </div>
 
         <div class="gallery-shell" id="gallery-shell">
+          <div class="gallery-polaroid">
           <div class="gallery-viewport">
             <div class="gallery-track" id="gallery-track">
               <div class="gallery-slide">
@@ -1836,6 +2215,7 @@
               </div>
             </div>
           </div>
+          </div>
 
           <div class="carousel-controls">
             <button type="button" class="carousel-arrow" id="gal-prev" aria-label="Previous photo">
@@ -1872,6 +2252,7 @@
 
       <div class="container gsap-reveal">
         <div class="blessings-card">
+          <div class="chapter-badge chapter-badge--light">V &middot; Blessings</div>
           <p class="section-kicker" style="color: var(--gold-light);">Heartfelt Blessings</p>
           <p class="special-note-marathi gold-shimmer">
             “आपली उपस्थिती हाच मोलाचा आहेर — कृपया आहेर किंवा पुष्पगुच्छ आणू नये.”
@@ -1896,10 +2277,16 @@
     <!-- PAGE 7: WEDDING VENUE & DIRECTIONS -->
     <section id="page-venue" class="page-section">
       <div class="container gsap-reveal">
+        <div class="chapter-badge">VI &middot; The Venue</div>
         <p class="section-kicker">Venue &amp; Directions</p>
         <h2 class="section-title">The Royal Venue</h2>
         <div class="ornate-divider">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#C5A059" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
+            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
+            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
+            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
         </div>
 
         <div class="venue-card">
@@ -1948,37 +2335,46 @@
       </div>
     </section>
 
-    <!-- PAGE 8: CLOSING PAGE -->
+    <!-- PAGE 8: DEEP WINE COLOPHON CLOSING BAND -->
     <section id="page-closing" class="page-section">
       <div class="container gsap-reveal">
         <div class="closing-box">
           <svg class="corner-floral tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.75"/>
-            <circle cx="14" cy="14" r="4" fill="#6e1f2f" fill-opacity="0.75"/>
+            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
+            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6"/>
+            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9"/>
           </svg>
           <svg class="corner-floral tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.75"/>
-            <circle cx="14" cy="14" r="4" fill="#6e1f2f" fill-opacity="0.75"/>
+            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
+            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6"/>
+            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9"/>
           </svg>
           <svg class="corner-floral bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.75"/>
-            <circle cx="14" cy="14" r="4" fill="#6e1f2f" fill-opacity="0.75"/>
+            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
+            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6"/>
+            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9"/>
           </svg>
           <svg class="corner-floral br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.75"/>
-            <circle cx="14" cy="14" r="4" fill="#6e1f2f" fill-opacity="0.75"/>
+            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
+            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6"/>
+            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9"/>
           </svg>
 
-          <svg width="46" height="46" viewBox="0 0 80 80" fill="none" style="margin: 0 auto; display: block;" aria-hidden="true">
-            <circle cx="40" cy="40" r="34" stroke="#C5A059" stroke-width="1.3"/>
-            <path d="M40 17C34 17 30 21 30 26C30 29 32 31 34 32C28 34 24 39 24 45C24 52 30 57 38 57C43 57 47 54 47 50C47 47 45 46 43 46C41 46 40 48 41 50C41 51 39 52 37 52C33 52 31 49 31 45C31 41 34 38 39 37" stroke="#6e1f2f" stroke-width="2.3" stroke-linecap="round"/>
-            <path d="M28 61H52" stroke="#C5A059" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+          <div class="colophon-crest" aria-hidden="true">S &amp; M</div>
 
           <h2 class="closing-headline">WE CAN’T WAIT TO CELEBRATE WITH YOU!</h2>
 
+          <p class="closing-thankyou">
+            With heartfelt gratitude for your love, laughter, and blessings as we begin our forever together.
+          </p>
+
           <div class="ornate-divider">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#C5A059" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+            <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+              <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37"/>
+              <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#F5E6B3" fill-opacity="0.8"/>
+              <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#F5E6B3" fill-opacity="0.8"/>
+              <path d="M9 19H23" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
           </div>
 
           <p class="closing-couple">Shubham &amp; Mrunal</p>
@@ -2121,6 +2517,7 @@
       const bookStage = document.getElementById('book-stage');
       const bookWrapper = document.getElementById('book-wrapper');
       const bookCover = document.getElementById('book-cover');
+      const floatingNav = document.getElementById('floating-nav');
       let bookOpened = false;
 
       // Gentle idle float on closed book
@@ -2153,6 +2550,7 @@
         spawnPetals(52, false);
         fadeAudioIn(0.45, 2200);
         musicBtn.classList.add('visible');
+        if (floatingNav) floatingNav.classList.add('visible');
 
         if (hasGSAP) {
           const tl = gsap.timeline({
@@ -2183,6 +2581,26 @@
           openBook();
         }
       });
+
+      // Active Floating Nav Link Highlighting on Scroll
+      if (floatingNav && 'IntersectionObserver' in window) {
+        const navLinks = Array.from(floatingNav.querySelectorAll('.nav-link'));
+        const sectionObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('data-section') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 });
+
+        ['page-invitation', 'page-scroll', 'page-functions', 'page-gallery', 'page-venue'].forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec) sectionObserver.observe(sec);
+        });
+      }
 
       /* ----------------------------------------------------------
          4. GSAP SCROLLTRIGGER REVEALS (PAGES 3 - 8)
@@ -2226,7 +2644,7 @@
         if (hasGSAP) {
           const tl = gsap.timeline();
           tl.to(scrollParchment, {
-            maxHeight: 640,
+            maxHeight: 920,
             paddingTop: 32,
             paddingBottom: 32,
             duration: 1.05,
@@ -2239,7 +2657,7 @@
             ease: 'power2.out'
           }, 0.35);
         } else {
-          scrollParchment.style.maxHeight = '640px';
+          scrollParchment.style.maxHeight = '920px';
           scrollParchment.style.padding = '32px 20px';
           scrollRevealed.style.opacity = '1';
           scrollRevealed.style.transform = 'translateY(0)';
@@ -2270,13 +2688,34 @@
       const cdHours = document.getElementById('cd-hours');
       const cdMins = document.getElementById('cd-mins');
       const cdSecs = document.getElementById('cd-secs');
+      const ringDays = document.getElementById('cd-ring-days');
+      const ringHours = document.getElementById('cd-ring-hours');
+      const ringMins = document.getElementById('cd-ring-mins');
+      const ringSecs = document.getElementById('cd-ring-secs');
+      const RING_CIRC = 2 * Math.PI * 42; // 263.8937
+
+      function setRingProgress(el, value, max) {
+        if (!el) return;
+        const ratio = Math.min(1, Math.max(0, value / max));
+        el.style.strokeDashoffset = (RING_CIRC * (1 - ratio)).toFixed(2);
+      }
 
       function updateCountdown() {
         const diff = Math.max(0, targetTime - Date.now());
-        cdDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-        cdHours.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-        cdMins.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-        cdSecs.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+
+        cdDays.textContent = String(d).padStart(2, '0');
+        cdHours.textContent = String(h).padStart(2, '0');
+        cdMins.textContent = String(m).padStart(2, '0');
+        cdSecs.textContent = String(s).padStart(2, '0');
+
+        setRingProgress(ringDays, d, 365);
+        setRingProgress(ringHours, h, 24);
+        setRingProgress(ringMins, m, 60);
+        setRingProgress(ringSecs, s, 60);
       }
       updateCountdown();
       setInterval(updateCountdown, 1000);
@@ -2316,7 +2755,15 @@
          ---------------------------------------------------------- */
       const fnCards = Array.from(document.querySelectorAll('#fn-stage .fn-card'));
       const fnDotsWrap = document.getElementById('fn-dots');
+      const fnTabBtns = Array.from(document.querySelectorAll('#fn-tabs .fn-tab-btn'));
       let fnIndex = 0;
+
+      fnTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-fn-index'));
+          if (!Number.isNaN(idx)) setFnIndex(idx);
+        });
+      });
 
       fnCards.forEach((_, i) => {
         const dot = document.createElement('button');
@@ -2357,6 +2804,12 @@
 
         Array.from(fnDotsWrap.children).forEach((dot, i) => {
           dot.classList.toggle('active', i === fnIndex);
+        });
+
+        fnTabBtns.forEach((btn, i) => {
+          const isActive = i === fnIndex;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
       }
 
