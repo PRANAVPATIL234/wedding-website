@@ -12,6 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
 
+  <!-- GSAP 3 + ScrollTrigger for 60fps GPU-accelerated animations -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
   <style>
     :root {
       --ivory: #FAF6F0;
@@ -54,6 +58,7 @@
       overflow-x: hidden;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     body.book-locked {
@@ -61,13 +66,8 @@
       height: 100dvh;
     }
 
-    .devanagari {
-      font-family: var(--font-devanagari);
-    }
-
-    .serif {
-      font-family: var(--font-serif);
-    }
+    .devanagari { font-family: var(--font-devanagari); }
+    .serif { font-family: var(--font-serif); }
 
     /* Shimmering Gold Text */
     .gold-shimmer {
@@ -98,16 +98,17 @@
       height: 100%;
       pointer-events: none;
       z-index: 900;
+      transform: translateZ(0);
     }
 
     /* Floating Music Toggle Button */
     .music-toggle {
       position: fixed;
-      top: max(16px, env(safe-area-inset-top));
-      right: max(16px, env(safe-area-inset-right));
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
       z-index: 950;
-      width: 48px;
-      height: 48px;
+      width: clamp(44px, 7vw, 50px);
+      height: clamp(44px, 7vw, 50px);
       border-radius: 50%;
       border: 1.5px solid var(--gold);
       background: rgba(110, 31, 47, 0.92);
@@ -119,20 +120,20 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(74, 18, 29, 0.35), 0 0 0 0 rgba(212, 175, 55, 0.4);
-      transition: transform 0.3s var(--ease-luxury), background-color 0.3s ease;
+      transition: transform 0.3s var(--ease-luxury), background-color 0.3s ease, opacity 0.4s ease;
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.85);
+      transform: scale(0.85) translateZ(0);
     }
 
     .music-toggle.visible {
       opacity: 1;
       pointer-events: auto;
-      transform: scale(1);
+      transform: scale(1) translateZ(0);
     }
 
     .music-toggle:hover {
-      transform: scale(1.06);
+      transform: scale(1.06) translateZ(0);
       background: var(--wine-deep);
     }
 
@@ -182,25 +183,24 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      gap: clamp(16px, 3vh, 26px);
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
       background:
         radial-gradient(circle at 20% 20%, rgba(248, 232, 236, 0.95) 0%, transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.14) 0%, transparent 50%),
         linear-gradient(145deg, var(--ivory) 0%, var(--blush) 100%);
-      transition: opacity 0.9s var(--ease-luxury), transform 0.9s var(--ease-luxury), visibility 0.9s;
+      will-change: opacity, transform;
     }
 
     #page-book.dismissed {
-      opacity: 0;
-      transform: scale(1.06);
       visibility: hidden;
       pointer-events: none;
     }
 
     .book-stage {
       perspective: 1800px;
-      width: min(340px, 84vw);
-      height: min(490px, 68vh);
+      width: min(340px, 82vw);
+      height: min(490px, 65dvh);
       position: relative;
       cursor: pointer;
       user-select: none;
@@ -211,14 +211,9 @@
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.6s var(--ease-luxury);
+      will-change: transform;
     }
 
-    .book-stage:hover .book-wrapper {
-      transform: translateY(-4px) rotateX(2deg);
-    }
-
-    /* Inner Page visible when cover opens */
     .book-inner-page {
       position: absolute;
       inset: 0;
@@ -231,7 +226,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 28px 22px;
+      padding: clamp(18px, 4vw, 28px);
       backface-visibility: hidden;
     }
 
@@ -244,18 +239,13 @@
       pointer-events: none;
     }
 
-    /* Book Front Cover */
     .book-cover {
       position: absolute;
       inset: 0;
       transform-origin: left center;
       transform-style: preserve-3d;
-      transition: transform 1.25s cubic-bezier(0.25, 0.85, 0.3, 1);
+      will-change: transform;
       z-index: 2;
-    }
-
-    .book-stage.opened .book-cover {
-      transform: rotateY(-158deg);
     }
 
     .book-cover-front {
@@ -274,11 +264,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 28px 22px;
+      padding: clamp(18px, 4vh, 28px) clamp(16px, 4vw, 22px);
       overflow: hidden;
     }
 
-    /* Spine groove */
     .book-cover-front::before {
       content: '';
       position: absolute;
@@ -323,8 +312,8 @@
 
     .corner-floral {
       position: absolute;
-      width: 58px;
-      height: 58px;
+      width: clamp(44px, 10vw, 58px);
+      height: clamp(44px, 10vw, 58px);
       pointer-events: none;
       opacity: 0.9;
     }
@@ -334,15 +323,15 @@
     .corner-floral.br { bottom: 10px; right: 10px; transform: scale(-1); }
 
     .book-ganesh {
-      width: 64px;
-      height: 64px;
-      margin-top: 6px;
+      width: clamp(48px, 11vw, 64px);
+      height: clamp(48px, 11vw, 64px);
+      margin-top: 4px;
       filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.35));
     }
 
     .book-auspicious {
       font-family: var(--font-devanagari);
-      font-size: 0.85rem;
+      font-size: clamp(0.75rem, 2.3vw, 0.88rem);
       color: var(--gold-light);
       letter-spacing: 0.04em;
       margin-top: 4px;
@@ -354,19 +343,19 @@
     }
 
     .book-subtitle {
-      font-size: 0.68rem;
-      letter-spacing: 0.28em;
+      font-size: clamp(0.58rem, 1.8vw, 0.68rem);
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--gold-light);
       opacity: 0.9;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .book-names {
       font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 6vw, 2.25rem);
+      font-size: clamp(1.55rem, 5.8vw, 2.25rem);
       font-weight: 600;
-      line-height: 1.22;
+      line-height: 1.2;
       color: var(--gold-light);
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
@@ -374,34 +363,33 @@
     .book-names .amp {
       display: block;
       font-style: italic;
-      font-size: 1.35rem;
+      font-size: clamp(1.1rem, 4vw, 1.35rem);
       color: var(--gold);
       margin: 2px 0;
     }
 
     .book-date-pill {
-      margin-top: 16px;
+      margin-top: 12px;
       display: inline-block;
-      padding: 6px 16px;
+      padding: 5px 14px;
       border-top: 1px solid rgba(212, 175, 55, 0.55);
       border-bottom: 1px solid rgba(212, 175, 55, 0.55);
-      font-size: 0.72rem;
+      font-size: clamp(0.65rem, 2vw, 0.74rem);
       letter-spacing: 0.22em;
       color: var(--gold-light);
     }
 
     .tap-prompt {
-      margin-top: 26px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 10px 22px;
       border-radius: 999px;
       background: rgba(110, 31, 47, 0.08);
-      border: 1px solid rgba(197, 160, 89, 0.6);
+      border: 1px solid rgba(197, 160, 89, 0.65);
       color: var(--wine);
-      font-size: 0.82rem;
-      font-weight: 500;
+      font-size: clamp(0.72rem, 2.4vw, 0.82rem);
+      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       animation: pulsePrompt 2s ease-in-out infinite;
@@ -423,36 +411,37 @@
     section.page-section {
       position: relative;
       width: 100%;
-      padding: clamp(56px, 8vh, 92px) 20px;
+      padding: clamp(48px, 7.5vh, 96px) clamp(14px, 4vw, 28px);
       overflow: hidden;
+      contain: layout style;
     }
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
       position: relative;
       z-index: 2;
     }
 
     .section-kicker {
-      font-size: 0.72rem;
+      font-size: clamp(0.66rem, 1.8vw, 0.75rem);
       font-weight: 600;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--gold-dark);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       text-align: center;
     }
 
     .section-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.85rem, 5vw, 2.75rem);
+      font-size: clamp(1.7rem, 4.8vw, 2.75rem);
       font-weight: 600;
       color: var(--wine);
       text-align: center;
       line-height: 1.2;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .ornate-divider {
@@ -460,7 +449,7 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin: 14px auto 28px;
+      margin: 12px auto clamp(20px, 4vh, 32px);
       max-width: 240px;
     }
 
@@ -472,18 +461,6 @@
       background: linear-gradient(90deg, transparent, var(--gold-muted), transparent);
     }
 
-    /* Reveal Animations */
-    .reveal-up {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
-    }
-
-    .reveal-up.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* ============================================================
        PAGE 2: ROYAL WEDDING INVITATION
        ============================================================ */
@@ -492,7 +469,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 36px 16px;
+      padding: clamp(24px, 5vh, 48px) clamp(14px, 4vw, 24px);
       background-color: var(--ivory);
     }
 
@@ -517,7 +494,7 @@
     .invitation-backdrop-wash {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(250, 246, 240, 0.82) 0%, rgba(248, 232, 236, 0.9) 100%);
+      background: radial-gradient(circle at center, rgba(250, 246, 240, 0.82) 0%, rgba(248, 232, 236, 0.92) 100%);
       z-index: 1;
     }
 
@@ -525,10 +502,10 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: clamp(26px, 5vw, 48px) clamp(18px, 4vw, 40px);
-      background: rgba(253, 251, 247, 0.9);
+      padding: clamp(22px, 4.5vw, 48px) clamp(16px, 4vw, 42px);
+      background: rgba(253, 251, 247, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1.5px solid var(--gold-muted);
@@ -548,64 +525,45 @@
 
     .auspicious-header {
       font-family: var(--font-devanagari);
-      font-size: clamp(0.76rem, 2.5vw, 0.95rem);
+      font-size: clamp(0.72rem, 2.3vw, 0.95rem);
       font-weight: 600;
       color: var(--wine);
       line-height: 1.5;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .invite-ganesh {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 8px;
+      width: clamp(36px, 8vw, 46px);
+      height: clamp(36px, 8vw, 46px);
+      margin: 0 auto 6px;
       display: block;
     }
 
     .together-text {
-      font-size: 0.72rem;
+      font-size: clamp(0.64rem, 2vw, 0.74rem);
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold-dark);
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .person-block {
-      margin: 8px 0;
+      margin: 6px 0;
     }
 
     .person-name {
       font-family: var(--font-serif);
-      font-size: clamp(1.55rem, 5.4vw, 2.3rem);
+      font-size: clamp(1.38rem, 4.8vw, 2.35rem);
       font-weight: 700;
       color: var(--wine);
       line-height: 1.2;
-      letter-spacing: 0.01em;
     }
-
-    .type-reveal {
-      display: inline-block;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.9s var(--ease-luxury), transform 0.9s var(--ease-luxury);
-    }
-
-    .is-visible .type-reveal {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .is-visible .delay-1 { transition-delay: 0.15s; }
-    .is-visible .delay-2 { transition-delay: 0.35s; }
-    .is-visible .delay-3 { transition-delay: 0.55s; }
-    .is-visible .delay-4 { transition-delay: 0.75s; }
-    .is-visible .delay-5 { transition-delay: 0.95s; }
 
     .parents-info {
-      font-size: clamp(0.78rem, 2.5vw, 0.9rem);
+      font-size: clamp(0.75rem, 2.3vw, 0.92rem);
       color: var(--text-muted);
-      margin-top: 5px;
+      margin-top: 4px;
       line-height: 1.45;
     }
 
@@ -616,31 +574,31 @@
 
     .marathi-couple-line {
       font-family: var(--font-devanagari);
-      font-size: clamp(0.95rem, 3vw, 1.15rem);
+      font-size: clamp(0.88rem, 2.8vw, 1.15rem);
       font-weight: 600;
       color: var(--wine);
-      margin: 14px 0 10px;
+      margin: 12px 0 8px;
     }
 
     .weds-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
+      width: clamp(34px, 7vw, 42px);
+      height: clamp(34px, 7vw, 42px);
       border-radius: 50%;
       border: 1px solid var(--gold-muted);
       background: linear-gradient(135deg, var(--ivory), var(--blush));
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.2rem;
+      font-size: clamp(1rem, 3vw, 1.25rem);
       color: var(--wine);
       margin: 6px 0;
     }
 
     .scroll-hint {
-      margin-top: 18px;
-      font-size: 0.7rem;
+      margin-top: 14px;
+      font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold-dark);
@@ -669,8 +627,8 @@
     }
 
     .royal-scroll-wrap {
-      max-width: 560px;
-      margin: 16px auto 0;
+      max-width: 600px;
+      margin: 12px auto 0;
       position: relative;
       user-select: none;
     }
@@ -707,21 +665,15 @@
       box-shadow: inset 0 12px 24px rgba(197, 160, 89, 0.14), 0 14px 36px rgba(74, 18, 29, 0.12);
       overflow: hidden;
       max-height: 54px;
-      transition: max-height 1.15s var(--ease-luxury), padding 0.8s var(--ease-luxury);
-      padding: 12px 20px;
-    }
-
-    .royal-scroll-wrap.unrolled .scroll-parchment {
-      max-height: 620px;
-      padding: 34px 22px 32px;
+      padding: 12px 18px;
+      will-change: max-height;
     }
 
     .scroll-closed-label {
       font-family: var(--font-serif);
       font-style: italic;
       color: var(--wine);
-      font-size: 1rem;
-      transition: opacity 0.35s ease;
+      font-size: clamp(0.88rem, 2.6vw, 1rem);
     }
 
     .royal-scroll-wrap.unrolled .scroll-closed-label {
@@ -731,12 +683,6 @@
     .scroll-revealed-content {
       opacity: 0;
       transform: translateY(-10px);
-      transition: opacity 0.7s ease 0.35s, transform 0.7s var(--ease-luxury) 0.35s;
-    }
-
-    .royal-scroll-wrap.unrolled .scroll-revealed-content {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .tassel-trigger {
@@ -748,12 +694,9 @@
       margin-top: -2px;
       position: relative;
       z-index: 4;
-      transition: transform 0.25s ease;
     }
 
-    .tassel-trigger:active {
-      cursor: grabbing;
-    }
+    .tassel-trigger:active { cursor: grabbing; }
 
     .tassel-cord {
       width: 3px;
@@ -787,7 +730,7 @@
 
     .tassel-cue {
       margin-top: 10px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -798,64 +741,62 @@
       animation: pulsePrompt 1.8s ease-in-out infinite;
     }
 
-    .royal-scroll-wrap.unrolled .tassel-cue {
-      display: none;
-    }
+    .royal-scroll-wrap.unrolled .tassel-cue { display: none; }
 
     .save-date-main {
       font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 4.5vw, 2rem);
+      font-size: clamp(1.32rem, 4.4vw, 2rem);
       font-weight: 700;
       color: var(--wine);
       margin-bottom: 6px;
     }
 
     .save-date-panchang {
-      font-size: 0.88rem;
+      font-size: clamp(0.8rem, 2.4vw, 0.92rem);
       color: var(--text-muted);
       margin-bottom: 12px;
     }
 
     .muhurat-pill {
       display: inline-block;
-      padding: 8px 20px;
+      padding: 8px 18px;
       border-radius: 999px;
       background: rgba(110, 31, 47, 0.08);
       border: 1px solid var(--gold-muted);
       color: var(--wine);
       font-weight: 600;
-      font-size: 0.92rem;
-      margin-bottom: 24px;
+      font-size: clamp(0.8rem, 2.4vw, 0.92rem);
+      margin-bottom: 22px;
     }
 
     /* Countdown */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      max-width: 440px;
-      margin: 0 auto 24px;
+      gap: clamp(6px, 2vw, 12px);
+      max-width: 460px;
+      margin: 0 auto 22px;
     }
 
     .countdown-box {
       background: var(--ivory);
       border: 1px solid rgba(197, 160, 89, 0.65);
       border-radius: 12px;
-      padding: 12px 6px;
+      padding: clamp(10px, 2.5vw, 14px) 4px;
       box-shadow: 0 6px 16px rgba(110, 31, 47, 0.07);
     }
 
     .countdown-num {
       font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+      font-size: clamp(1.2rem, 4.2vw, 1.9rem);
       font-weight: 700;
       color: var(--wine);
       line-height: 1.1;
     }
 
     .countdown-label {
-      font-size: 0.66rem;
-      letter-spacing: 0.14em;
+      font-size: clamp(0.58rem, 1.6vw, 0.68rem);
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--gold-dark);
       margin-top: 4px;
@@ -874,10 +815,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: clamp(10px, 2.5vw, 13px) clamp(16px, 4vw, 24px);
       border-radius: 999px;
       font-family: var(--font-sans);
-      font-size: 0.8rem;
+      font-size: clamp(0.72rem, 2vw, 0.8rem);
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -887,7 +828,7 @@
       background: linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%);
       color: var(--gold-light);
       box-shadow: var(--shadow-gold);
-      transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s ease;
+      transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s ease, background-color 0.25s ease;
     }
 
     .btn-luxury:hover {
@@ -915,15 +856,18 @@
 
     .carousel-3d-wrap {
       position: relative;
-      max-width: 440px;
-      margin: 10px auto 0;
-      perspective: 1200px;
+      max-width: 480px;
+      margin: 8px auto 0;
+      perspective: 1400px;
       touch-action: pan-y;
+      cursor: grab;
     }
+
+    .carousel-3d-wrap:active { cursor: grabbing; }
 
     .carousel-3d-stage {
       position: relative;
-      height: 470px;
+      height: clamp(430px, 64vh, 500px);
       transform-style: preserve-3d;
     }
 
@@ -933,17 +877,21 @@
       background: var(--ivory-soft);
       border: 1.5px solid var(--gold-muted);
       border-radius: 20px;
-      padding: 28px 22px;
+      padding: clamp(20px, 4vw, 30px) clamp(16px, 4vw, 24px);
       box-shadow: var(--shadow-luxury);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       text-align: center;
-      transition: transform 0.55s var(--ease-luxury), opacity 0.55s var(--ease-luxury), filter 0.55s ease;
       will-change: transform, opacity;
       pointer-events: none;
-      opacity: 0;
+      user-select: none;
+    }
+
+    .fn-card.active {
+      pointer-events: auto;
+      z-index: 3;
     }
 
     .fn-card::before {
@@ -955,71 +903,45 @@
       pointer-events: none;
     }
 
-    .fn-card.active {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-      z-index: 3;
-      pointer-events: auto;
-    }
-
-    .fn-card.prev {
-      opacity: 0.45;
-      transform: translate3d(-16%, 0, -90px) scale(0.88) rotateY(10deg);
-      z-index: 2;
-      filter: blur(1px);
-    }
-
-    .fn-card.next {
-      opacity: 0.45;
-      transform: translate3d(16%, 0, -90px) scale(0.88) rotateY(-10deg);
-      z-index: 2;
-      filter: blur(1px);
-    }
-
-    .fn-card.hidden-card {
-      opacity: 0;
-      transform: translate3d(0, 0, -180px) scale(0.75);
-      z-index: 1;
-    }
-
     .fn-icon-wrap {
-      width: 82px;
-      height: 82px;
+      width: clamp(66px, 14vw, 84px);
+      height: clamp(66px, 14vw, 84px);
       border-radius: 50%;
       background: radial-gradient(circle, rgba(248, 232, 236, 0.9) 0%, rgba(250, 246, 240, 0.9) 100%);
       border: 1px solid rgba(197, 160, 89, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 8px;
+      flex-shrink: 0;
     }
 
     .fn-title {
       font-family: var(--font-serif);
-      font-size: 1.55rem;
+      font-size: clamp(1.3rem, 4vw, 1.65rem);
       font-weight: 700;
       color: var(--wine);
       line-height: 1.2;
+      margin-top: 6px;
     }
 
     .fn-meta {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 0.88rem;
+      gap: clamp(6px, 1.4vh, 10px);
+      font-size: clamp(0.8rem, 2.3vw, 0.9rem);
       color: var(--text-dark);
-      margin: 10px 0;
+      margin: 6px 0;
     }
 
     .fn-meta-row {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .fn-meta-label {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -1034,7 +956,7 @@
       border-radius: 999px;
       background: rgba(110, 31, 47, 0.06);
       border: 1px solid rgba(197, 160, 89, 0.65);
-      font-size: 0.76rem;
+      font-size: clamp(0.7rem, 2vw, 0.78rem);
       font-weight: 600;
       color: var(--wine);
     }
@@ -1052,7 +974,7 @@
       align-items: center;
       justify-content: center;
       gap: 18px;
-      margin-top: 22px;
+      margin-top: 20px;
     }
 
     .carousel-arrow {
@@ -1066,7 +988,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background-color 0.25s ease, transform 0.25s ease;
+      transition: background-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
     }
 
     .carousel-arrow:hover {
@@ -1104,11 +1026,14 @@
     }
 
     .gallery-shell {
-      max-width: 520px;
+      max-width: 560px;
       margin: 0 auto;
       position: relative;
       touch-action: pan-y;
+      cursor: grab;
     }
+
+    .gallery-shell:active { cursor: grabbing; }
 
     .gallery-viewport {
       overflow: hidden;
@@ -1121,7 +1046,6 @@
 
     .gallery-track {
       display: flex;
-      transition: transform 0.55s var(--ease-luxury);
       will-change: transform;
     }
 
@@ -1134,6 +1058,7 @@
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at center, var(--wine) 0%, var(--wine-deep) 100%);
+      user-select: none;
     }
 
     .gallery-slide img {
@@ -1141,6 +1066,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      pointer-events: none;
     }
 
     .gallery-fallback {
@@ -1172,7 +1098,7 @@
     .gallery-caption p {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.05rem;
+      font-size: clamp(0.92rem, 2.5vw, 1.08rem);
       color: var(--gold-light);
     }
 
@@ -1203,13 +1129,13 @@
       display: block;
       position: relative;
       z-index: 2;
-      margin-bottom: 34px;
+      margin-bottom: clamp(24px, 4vh, 38px);
     }
 
     .blessings-card {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: clamp(28px, 5vw, 46px) clamp(20px, 4vw, 38px);
+      padding: clamp(24px, 5vw, 48px) clamp(18px, 4vw, 40px);
       border: 1.5px solid rgba(212, 175, 55, 0.6);
       border-radius: 18px;
       background: rgba(74, 18, 29, 0.48);
@@ -1220,7 +1146,7 @@
 
     .special-note-marathi {
       font-family: var(--font-devanagari);
-      font-size: clamp(1.15rem, 3.6vw, 1.55rem);
+      font-size: clamp(1.08rem, 3.4vw, 1.55rem);
       font-weight: 600;
       line-height: 1.55;
       margin-bottom: 10px;
@@ -1229,13 +1155,13 @@
     .special-note-en {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: clamp(0.95rem, 2.8vw, 1.12rem);
+      font-size: clamp(0.9rem, 2.6vw, 1.12rem);
       color: var(--blush);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .family-closing {
-      font-size: clamp(0.88rem, 2.6vw, 0.98rem);
+      font-size: clamp(0.84rem, 2.4vw, 0.98rem);
       line-height: 1.75;
       color: rgba(250, 246, 240, 0.92);
     }
@@ -1253,29 +1179,33 @@
     }
 
     .venue-card {
-      max-width: 680px;
+      max-width: 900px;
       margin: 0 auto;
       background: var(--ivory-soft);
       border: 1.5px solid var(--gold-muted);
       border-radius: 20px;
-      padding: clamp(24px, 5vw, 40px);
+      padding: clamp(22px, 4.5vw, 40px);
       box-shadow: var(--shadow-luxury);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
       text-align: center;
     }
 
     .venue-name {
       font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      font-size: clamp(1.3rem, 3.8vw, 1.9rem);
       font-weight: 700;
       color: var(--wine);
       margin-bottom: 8px;
     }
 
     .venue-address {
-      font-size: 0.92rem;
+      font-size: clamp(0.84rem, 2.3vw, 0.94rem);
       color: var(--text-muted);
       max-width: 500px;
-      margin: 0 auto 22px;
+      margin: 0 auto 20px;
       line-height: 1.6;
     }
 
@@ -1283,12 +1213,11 @@
       position: relative;
       display: block;
       width: 100%;
-      height: 220px;
+      height: clamp(200px, 32vh, 250px);
       border-radius: 14px;
       border: 1.5px solid var(--gold-muted);
       overflow: hidden;
       background: linear-gradient(135deg, #f6efe3 0%, #efe1cc 100%);
-      margin-bottom: 22px;
       text-decoration: none;
       box-shadow: inset 0 0 24px rgba(197, 160, 89, 0.22);
       transition: transform 0.3s var(--ease-luxury);
@@ -1350,46 +1279,46 @@
     #page-closing {
       background: linear-gradient(180deg, var(--ivory) 0%, var(--blush) 100%);
       text-align: center;
-      padding: clamp(64px, 10vh, 110px) 20px;
+      padding: clamp(56px, 9vh, 110px) 16px;
       position: relative;
     }
 
     .closing-box {
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 40px 24px;
+      padding: clamp(28px, 5vw, 44px) clamp(18px, 4vw, 32px);
       border: 1.5px solid var(--gold-muted);
       border-radius: 20px;
-      background: rgba(253, 251, 247, 0.85);
+      background: rgba(253, 251, 247, 0.88);
       box-shadow: var(--shadow-luxury);
       position: relative;
     }
 
     .closing-headline {
       font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 4.4vw, 2.1rem);
+      font-size: clamp(1.35rem, 4.2vw, 2.1rem);
       font-weight: 700;
       color: var(--wine);
       letter-spacing: 0.04em;
-      margin: 14px 0 18px;
+      margin: 14px 0 16px;
       line-height: 1.3;
     }
 
     .closing-couple {
       font-family: var(--font-serif);
-      font-size: clamp(1.8rem, 5.5vw, 2.5rem);
+      font-size: clamp(1.65rem, 5.2vw, 2.5rem);
       font-weight: 600;
       color: var(--wine);
       margin-bottom: 8px;
     }
 
     .closing-families {
-      font-size: 0.9rem;
+      font-size: clamp(0.78rem, 2.2vw, 0.92rem);
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold-dark);
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .closing-footer-date {
@@ -1401,7 +1330,7 @@
     /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 28px;
+      bottom: max(24px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--wine-deep);
@@ -1423,10 +1352,43 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 480px) {
-      .carousel-3d-stage { height: 490px; }
-      .fn-card.prev { transform: translate3d(-10%, 0, -90px) scale(0.88); }
-      .fn-card.next { transform: translate3d(10%, 0, -90px) scale(0.88); }
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS (MOBILE, TABLET, DESKTOP)
+       ============================================================ */
+    @media (max-width: 360px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .carousel-3d-stage {
+        height: 455px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .gallery-shell {
+        max-width: 680px;
+      }
+      .gallery-slide {
+        aspect-ratio: 16 / 10;
+      }
+      .venue-card {
+        grid-template-columns: 1.05fr 1fr;
+        text-align: left;
+      }
+      .venue-address {
+        margin: 0 0 22px;
+      }
+      .venue-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -1452,7 +1414,7 @@
        ============================================================ -->
   <div id="page-book" role="dialog" aria-label="Opening Wedding Invitation Book">
     <div id="book-stage" class="book-stage" tabindex="0" role="button" aria-label="Tap the Book to Open">
-      <div class="book-wrapper">
+      <div class="book-wrapper" id="book-wrapper">
         <!-- Inner Revealed Page -->
         <div class="book-inner-page">
           <p class="devanagari" style="color: var(--wine); font-weight: 600; font-size: 0.95rem; margin-bottom: 8px;">|| श्री गजानन प्रसन्न ||</p>
@@ -1462,7 +1424,7 @@
         </div>
 
         <!-- 3D Front Cover -->
-        <div class="book-cover">
+        <div class="book-cover" id="book-cover">
           <div class="book-cover-front">
             <div class="filigree-frame"></div>
 
@@ -1513,7 +1475,7 @@
               <div class="book-date-pill">27 • 01 • 2027</div>
             </div>
 
-            <div style="font-size: 0.7rem; letter-spacing: 0.2em; color: rgba(245, 230, 179, 0.85); text-transform: uppercase;">
+            <div style="font-size: 0.68rem; letter-spacing: 0.2em; color: rgba(245, 230, 179, 0.85); text-transform: uppercase;">
               Kolhapur • Maharashtra
             </div>
           </div>
@@ -1541,21 +1503,21 @@
       <div class="ken-burns-bg" aria-hidden="true"></div>
       <div class="invitation-backdrop-wash" aria-hidden="true"></div>
 
-      <div class="invitation-card reveal-up" id="invite-card">
-        <p class="auspicious-header type-reveal delay-1">
+      <div class="invitation-card" id="invite-card">
+        <p class="auspicious-header invite-stagger">
           || श्री गजानन प्रसन्न || श्री व्यंकटेश प्रसन्न || श्री चंद्रला परमेश्वरी प्रसन्न ||
         </p>
 
-        <svg class="invite-ganesh type-reveal delay-1" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <svg class="invite-ganesh invite-stagger" viewBox="0 0 80 80" fill="none" aria-hidden="true">
           <circle cx="40" cy="40" r="35" stroke="#C5A059" stroke-width="1.3"/>
           <path d="M40 17C34 17 30 21 30 26C30 29 32 31 34 32C28 34 24 39 24 45C24 52 30 57 38 57C43 57 47 54 47 50C47 47 45 46 43 46C41 46 40 48 41 50C41 51 39 52 37 52C33 52 31 49 31 45C31 41 34 38 39 37C41 37 43 38 44 40" stroke="#6e1f2f" stroke-width="2.3" stroke-linecap="round"/>
           <path d="M35 23C37 21 43 21 45 23" stroke="#C5A059" stroke-width="2" stroke-linecap="round"/>
           <path d="M28 61H52" stroke="#C5A059" stroke-width="2" stroke-linecap="round"/>
         </svg>
 
-        <p class="together-text type-reveal delay-2">Together with Their Families</p>
+        <p class="together-text invite-stagger">Together with Their Families</p>
 
-        <div class="person-block type-reveal delay-3">
+        <div class="person-block invite-stagger">
           <h2 class="person-name">Shubham Avadhut Kulkarni</h2>
           <p class="parents-info">
             Son of <strong>Sau. Shraddha &amp; Shri. Avadhut Bapurao Kulkarni</strong><br />
@@ -1563,20 +1525,20 @@
           </p>
         </div>
 
-        <div class="weds-badge type-reveal delay-4" aria-hidden="true">&amp;</div>
+        <div class="weds-badge invite-stagger" aria-hidden="true">&amp;</div>
 
-        <div class="person-block type-reveal delay-4">
+        <div class="person-block invite-stagger">
           <h2 class="person-name">Mrunal Mahesh Kumbhojkar</h2>
           <p class="parents-info">
             Daughter of <strong>Sau. Uma &amp; Shri. Mahesh Rameshwar Kumbhojkar</strong> (Ichalkaranji)
           </p>
         </div>
 
-        <p class="marathi-couple-line type-reveal delay-5">
+        <p class="marathi-couple-line invite-stagger">
           चि. शुभम् आणि चि. सौ. कां. मृणाल यांचा शुभ विवाह
         </p>
 
-        <div class="scroll-hint type-reveal delay-5">
+        <div class="scroll-hint invite-stagger">
           <span>Scroll to Explore</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </div>
@@ -1585,7 +1547,7 @@
 
     <!-- PAGE 3: INTERACTIVE SAVE THE DATE SCROLL -->
     <section id="page-scroll" class="page-section">
-      <div class="container reveal-up">
+      <div class="container gsap-reveal">
         <p class="section-kicker">Save The Date</p>
         <h2 class="section-title">The Auspicious Muhurat</h2>
         <div class="ornate-divider">
@@ -1598,7 +1560,7 @@
           <div class="scroll-parchment" id="scroll-parchment">
             <p class="scroll-closed-label">A Royal Announcement Awaits Inside…</p>
 
-            <div class="scroll-revealed-content">
+            <div class="scroll-revealed-content" id="scroll-revealed">
               <p class="devanagari" style="color: var(--gold-dark); font-size: 1rem; font-weight: 600; margin-bottom: 6px;">|| शुभ विवाह ||</p>
               <h3 class="save-date-main">Wednesday, 27th January 2027</h3>
               <p class="save-date-panchang">Miti Paush Krishna 6, Shake 1948</p>
@@ -1653,7 +1615,7 @@
 
     <!-- PAGE 4: WEDDING FUNCTIONS (3D SWIPEABLE CAROUSEL) -->
     <section id="page-functions" class="page-section">
-      <div class="container reveal-up">
+      <div class="container gsap-reveal">
         <p class="section-kicker">Celebrations</p>
         <h2 class="section-title">Wedding Functions</h2>
         <div class="ornate-divider">
@@ -1665,8 +1627,7 @@
             <!-- Card 1: Haldi -->
             <article class="fn-card active">
               <div class="fn-icon-wrap">
-                <!-- Marigold Illustration -->
-                <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
                   <circle cx="32" cy="32" r="20" fill="#F59E0B" fill-opacity="0.22"/>
                   <path d="M32 12C35 18 39 20 45 18C43 24 45 28 51 32C45 36 43 40 45 46C39 44 35 46 32 52C29 46 25 44 19 46C21 40 19 36 13 32C19 28 21 24 19 18C25 20 29 18 32 12Z" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
                   <circle cx="32" cy="32" r="7" fill="#FDE047" stroke="#D97706" stroke-width="1.5"/>
@@ -1698,10 +1659,9 @@
             </article>
 
             <!-- Card 2: Sangeet & Mehendi -->
-            <article class="fn-card next">
+            <article class="fn-card">
               <div class="fn-icon-wrap">
-                <!-- Henna & Musical Notes Illustration -->
-                <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
                   <path d="M22 46V20L44 15V41" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                   <circle cx="17" cy="46" r="5" fill="#D4AF37" stroke="#047857" stroke-width="1.8"/>
                   <circle cx="39" cy="41" r="5" fill="#D4AF37" stroke="#047857" stroke-width="1.8"/>
@@ -1734,10 +1694,9 @@
             </article>
 
             <!-- Card 3: Baraat & Shubh Vivah -->
-            <article class="fn-card hidden-card">
+            <article class="fn-card">
               <div class="fn-icon-wrap">
-                <!-- Sacred Mandap & Fire Illustration -->
-                <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
                   <path d="M12 24L32 12L52 24" stroke="#6e1f2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                   <path d="M18 24V50M46 24V50M12 50H52" stroke="#C5A059" stroke-width="2.2" stroke-linecap="round"/>
                   <path d="M32 30C35 34 37 37 37 40C37 43 34.8 45 32 45C29.2 45 27 43 27 40C27 37 29 34 32 30Z" fill="#EA580C" stroke="#6e1f2f" stroke-width="1.4"/>
@@ -1770,10 +1729,9 @@
             </article>
 
             <!-- Card 4: Wedding Reception -->
-            <article class="fn-card prev">
+            <article class="fn-card">
               <div class="fn-icon-wrap">
-                <!-- Floral Arch Illustration -->
-                <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
                   <path d="M16 50V30C16 21.2 23.2 14 32 14C40.8 14 48 21.2 48 30V50" stroke="#C5A059" stroke-width="2.4" stroke-linecap="round"/>
                   <circle cx="22" cy="20" r="4" fill="#F8E8EC" stroke="#6e1f2f" stroke-width="1.3"/>
                   <circle cx="32" cy="14" r="4.5" fill="#D4AF37" stroke="#6e1f2f" stroke-width="1.3"/>
@@ -1822,7 +1780,7 @@
 
     <!-- PAGE 5: OUR STORY (PHOTO GALLERY) -->
     <section id="page-gallery" class="page-section">
-      <div class="container reveal-up">
+      <div class="container gsap-reveal">
         <p class="section-kicker">Cherished Moments</p>
         <h2 class="section-title">Our Story</h2>
         <div class="ornate-divider">
@@ -1896,7 +1854,6 @@
     <section id="page-blessings" class="page-section">
       <canvas id="gold-particles" aria-hidden="true"></canvas>
 
-      <!-- Hanging Marigold Toran Garland -->
       <svg class="toran-banner" viewBox="0 0 1200 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
         <path d="M0 10 Q150 65 300 10 Q450 65 600 10 Q750 65 900 10 Q1050 65 1200 10" stroke="#D4AF37" stroke-width="3" fill="none"/>
         <g fill="#F59E0B">
@@ -1913,7 +1870,7 @@
         </g>
       </svg>
 
-      <div class="container reveal-up">
+      <div class="container gsap-reveal">
         <div class="blessings-card">
           <p class="section-kicker" style="color: var(--gold-light);">Heartfelt Blessings</p>
           <p class="special-note-marathi gold-shimmer">
@@ -1938,7 +1895,7 @@
 
     <!-- PAGE 7: WEDDING VENUE & DIRECTIONS -->
     <section id="page-venue" class="page-section">
-      <div class="container reveal-up">
+      <div class="container gsap-reveal">
         <p class="section-kicker">Venue &amp; Directions</p>
         <h2 class="section-title">The Royal Venue</h2>
         <div class="ornate-divider">
@@ -1946,13 +1903,26 @@
         </div>
 
         <div class="venue-card">
-          <h3 class="venue-name">Shubhankaroti Mangal Karyalaya</h3>
-          <p style="font-weight: 600; color: var(--gold-dark); font-size: 0.92rem; margin-bottom: 10px;">
-            Multipurpose Hall (Dandage Bandhu)
-          </p>
-          <p class="venue-address" id="venue-address-text">
-            Gat No. 5, Near Auto Assemblies, Laxmi Industrial Estate Road, Tilawani, Ichalkaranji Road, Dist. Kolhapur, Maharashtra
-          </p>
+          <div>
+            <h3 class="venue-name">Shubhankaroti Mangal Karyalaya</h3>
+            <p style="font-weight: 600; color: var(--gold-dark); font-size: 0.92rem; margin-bottom: 10px;">
+              Multipurpose Hall (Dandage Bandhu)
+            </p>
+            <p class="venue-address" id="venue-address-text">
+              Gat No. 5, Near Auto Assemblies, Laxmi Industrial Estate Road, Tilawani, Ichalkaranji Road, Dist. Kolhapur, Maharashtra
+            </p>
+
+            <div class="venue-actions">
+              <a class="btn-luxury" href="https://maps.google.com/?q=Shubhankaroti+Mangal+Karyalaya+Tilawani+Ichalkaranji+Road+Kolhapur" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                Get Directions
+              </a>
+              <button type="button" id="btn-copy-address" class="btn-luxury btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy Address
+              </button>
+            </div>
+          </div>
 
           <!-- Illustrated Map Card -->
           <a class="map-illustrated-card" href="https://maps.google.com/?q=Shubhankaroti+Mangal+Karyalaya+Tilawani+Ichalkaranji+Road+Kolhapur" target="_blank" rel="noopener noreferrer" aria-label="Open Shubhankaroti Mangal Karyalaya in Google Maps">
@@ -1961,7 +1931,7 @@
               <path d="M0 155 Q180 120 340 135 T600 95" stroke="#FAF6F0" stroke-width="3"/>
               <path d="M210 0 Q260 95 290 220" stroke="#C5A059" stroke-width="6" stroke-opacity="0.4"/>
               <path d="M210 0 Q260 95 290 220" stroke="#FAF6F0" stroke-width="2"/>
-              <text x="65" y="132" fill="#5E3A42" font-family="Montserrat" font-size="11" font-weight="600">Kolhapur</text>
+              <text x="55" y="132" fill="#5E3A42" font-family="Montserrat" font-size="11" font-weight="600">Kolhapur</text>
               <text x="415" y="92" fill="#5E3A42" font-family="Montserrat" font-size="11" font-weight="600">Ichalkaranji Road</text>
               <text x="225" y="196" fill="#5E3A42" font-family="Montserrat" font-size="11" font-weight="600">Laxmi Industrial Estate Rd</text>
             </svg>
@@ -1974,24 +1944,13 @@
               <span class="map-badge-label">Tap to Open Google Maps</span>
             </div>
           </a>
-
-          <div class="venue-actions">
-            <a class="btn-luxury" href="https://maps.google.com/?q=Shubhankaroti+Mangal+Karyalaya+Tilawani+Ichalkaranji+Road+Kolhapur" target="_blank" rel="noopener noreferrer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-              Get Directions
-            </a>
-            <button type="button" id="btn-copy-address" class="btn-luxury btn-outline">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              Copy Address
-            </button>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- PAGE 8: CLOSING PAGE -->
     <section id="page-closing" class="page-section">
-      <div class="container reveal-up">
+      <div class="container gsap-reveal">
         <div class="closing-box">
           <svg class="corner-floral tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.75"/>
@@ -2034,8 +1993,13 @@
   <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
 
   <script>
-    (function () {
+    window.addEventListener('DOMContentLoaded', function () {
       'use strict';
+
+      const hasGSAP = typeof window.gsap !== 'undefined';
+      if (hasGSAP && typeof window.ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+      }
 
       /* ----------------------------------------------------------
          1. MUSIC PLAYER WITH SMOOTH FADE-IN
@@ -2056,16 +2020,12 @@
             musicBtn.classList.add('playing');
             const start = performance.now();
             function step(now) {
-              const elapsed = now - start;
-              const progress = Math.min(elapsed / durationMs, 1);
+              const progress = Math.min((now - start) / durationMs, 1);
               audio.volume = progress * targetVol;
-              if (progress < 1) {
-                fadeRaf = requestAnimationFrame(step);
-              }
+              if (progress < 1) fadeRaf = requestAnimationFrame(step);
             }
             fadeRaf = requestAnimationFrame(step);
           }).catch(() => {
-            // Gracefully handle missing song.mp3 or blocked autoplay
             isPlaying = false;
             musicBtn.classList.remove('playing');
           });
@@ -2119,9 +2079,7 @@
             gravity: burst ? 0.08 : 0.015
           });
         }
-        if (!petalRaf) {
-          animatePetals();
-        }
+        if (!petalRaf) animatePetals();
       }
 
       function animatePetals() {
@@ -2134,12 +2092,10 @@
           p.y += p.vy;
           p.rot += p.vRot;
           if (p.y > h - 80) p.alpha -= 0.025;
-
           if (p.y > h + 30 || p.alpha <= 0) {
             petals.splice(i, 1);
             continue;
           }
-
           pCtx.save();
           pCtx.globalAlpha = Math.max(0, p.alpha);
           pCtx.translate(p.x, p.y);
@@ -2150,7 +2106,6 @@
           pCtx.fill();
           pCtx.restore();
         }
-
         if (petals.length > 0) {
           petalRaf = requestAnimationFrame(animatePetals);
         } else {
@@ -2160,26 +2115,65 @@
       }
 
       /* ----------------------------------------------------------
-         3. PAGE 1: 3D BOOK OPENING
+         3. PAGE 1: 3D BOOK OPENING (GSAP-ENHANCED)
          ---------------------------------------------------------- */
       const pageBook = document.getElementById('page-book');
       const bookStage = document.getElementById('book-stage');
-      const inviteCard = document.getElementById('invite-card');
+      const bookWrapper = document.getElementById('book-wrapper');
+      const bookCover = document.getElementById('book-cover');
       let bookOpened = false;
+
+      // Gentle idle float on closed book
+      let idleTween = null;
+      if (hasGSAP) {
+        idleTween = gsap.to(bookWrapper, {
+          y: -7,
+          rotateX: 2,
+          duration: 2.2,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1
+        });
+      }
+
+      function revealInvitationCard() {
+        if (hasGSAP) {
+          gsap.fromTo('.invite-stagger',
+            { y: 22, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.85, stagger: 0.12, ease: 'power3.out', clearProps: 'transform' }
+          );
+        }
+      }
 
       function openBook() {
         if (bookOpened) return;
         bookOpened = true;
-        bookStage.classList.add('opened');
-        spawnPetals(48, false);
+        if (idleTween) idleTween.kill();
+
+        spawnPetals(52, false);
         fadeAudioIn(0.45, 2200);
         musicBtn.classList.add('visible');
 
-        setTimeout(() => {
-          pageBook.classList.add('dismissed');
-          document.body.classList.remove('book-locked');
-          inviteCard.classList.add('is-visible');
-        }, 1250);
+        if (hasGSAP) {
+          const tl = gsap.timeline({
+            onComplete: () => {
+              pageBook.classList.add('dismissed');
+              document.body.classList.remove('book-locked');
+              if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+              revealInvitationCard();
+            }
+          });
+          tl.to(bookWrapper, { y: 0, rotateX: 0, duration: 0.25, ease: 'power2.out' })
+            .to(bookCover, { rotateY: -158, duration: 1.15, ease: 'power3.inOut' }, 0.05)
+            .to(pageBook, { opacity: 0, scale: 1.05, duration: 0.75, ease: 'power2.inOut' }, 0.95);
+        } else {
+          bookCover.style.transition = 'transform 1.15s ease';
+          bookCover.style.transform = 'rotateY(-158deg)';
+          setTimeout(() => {
+            pageBook.classList.add('dismissed');
+            document.body.classList.remove('book-locked');
+          }, 1200);
+        }
       }
 
       bookStage.addEventListener('click', openBook);
@@ -2191,27 +2185,34 @@
       });
 
       /* ----------------------------------------------------------
-         4. SCROLL REVEAL OBSERVER
+         4. GSAP SCROLLTRIGGER REVEALS (PAGES 3 - 8)
          ---------------------------------------------------------- */
-      const revealEls = document.querySelectorAll('.reveal-up');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
+      if (hasGSAP && typeof ScrollTrigger !== 'undefined') {
+        gsap.utils.toArray('.gsap-reveal').forEach((el) => {
+          gsap.fromTo(el,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.9,
+              ease: 'power3.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 84%',
+                once: true
+              }
             }
-          });
-        }, { threshold: 0.14 });
-        revealEls.forEach((el) => io.observe(el));
-      } else {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
+          );
+        });
       }
 
       /* ----------------------------------------------------------
          5. PAGE 3: INTERACTIVE SAVE THE DATE SCROLL + COUNTDOWN + ICS
          ---------------------------------------------------------- */
       const royalScroll = document.getElementById('royal-scroll');
+      const scrollParchment = document.getElementById('scroll-parchment');
+      const scrollRevealed = document.getElementById('scroll-revealed');
       const tasselTrigger = document.getElementById('tassel-trigger');
       let scrollUnrolled = false;
       let dragStartY = null;
@@ -2220,7 +2221,29 @@
         if (scrollUnrolled) return;
         scrollUnrolled = true;
         royalScroll.classList.add('unrolled');
-        spawnPetals(42, true);
+        spawnPetals(46, true);
+
+        if (hasGSAP) {
+          const tl = gsap.timeline();
+          tl.to(scrollParchment, {
+            maxHeight: 640,
+            paddingTop: 32,
+            paddingBottom: 32,
+            duration: 1.05,
+            ease: 'power3.out'
+          })
+          .to(scrollRevealed, {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            ease: 'power2.out'
+          }, 0.35);
+        } else {
+          scrollParchment.style.maxHeight = '640px';
+          scrollParchment.style.padding = '32px 20px';
+          scrollRevealed.style.opacity = '1';
+          scrollRevealed.style.transform = 'translateY(0)';
+        }
       }
 
       tasselTrigger.addEventListener('click', unrollScroll);
@@ -2231,13 +2254,10 @@
         }
       });
 
-      tasselTrigger.addEventListener('pointerdown', (e) => {
-        dragStartY = e.clientY;
-      });
+      tasselTrigger.addEventListener('pointerdown', (e) => { dragStartY = e.clientY; });
       window.addEventListener('pointermove', (e) => {
         if (dragStartY === null || scrollUnrolled) return;
-        const delta = e.clientY - dragStartY;
-        if (delta > 18) {
+        if (e.clientY - dragStartY > 18) {
           unrollScroll();
           dragStartY = null;
         }
@@ -2253,19 +2273,14 @@
 
       function updateCountdown() {
         const diff = Math.max(0, targetTime - Date.now());
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
-        cdDays.textContent = String(d).padStart(2, '0');
-        cdHours.textContent = String(h).padStart(2, '0');
-        cdMins.textContent = String(m).padStart(2, '0');
-        cdSecs.textContent = String(s).padStart(2, '0');
+        cdDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        cdHours.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        cdMins.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        cdSecs.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
       }
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // Download .ics Calendar File
       document.getElementById('btn-download-ics').addEventListener('click', () => {
         const icsContent = [
           'BEGIN:VCALENDAR',
@@ -2297,7 +2312,7 @@
       });
 
       /* ----------------------------------------------------------
-         6. PAGE 4: 3D SWIPEABLE FUNCTIONS CAROUSEL
+         6. PAGE 4: 3D SWIPEABLE FUNCTIONS CAROUSEL (GSAP + POINTER)
          ---------------------------------------------------------- */
       const fnCards = Array.from(document.querySelectorAll('#fn-stage .fn-card'));
       const fnDotsWrap = document.getElementById('fn-dots');
@@ -2312,18 +2327,32 @@
         fnDotsWrap.appendChild(dot);
       });
 
-      function setFnIndex(nextIdx) {
+      function layoutFnCards(immediate = false) {
         const total = fnCards.length;
-        fnIndex = (nextIdx + total) % total;
         const prevIdx = (fnIndex - 1 + total) % total;
-        const afterIdx = (fnIndex + 1) % total;
+        const nextIdx = (fnIndex + 1) % total;
+        const spread = window.innerWidth >= 768 ? 24 : 13;
 
         fnCards.forEach((card, i) => {
-          card.classList.remove('active', 'prev', 'next', 'hidden-card');
-          if (i === fnIndex) card.classList.add('active');
-          else if (i === prevIdx) card.classList.add('prev');
-          else if (i === afterIdx) card.classList.add('next');
-          else card.classList.add('hidden-card');
+          card.classList.toggle('active', i === fnIndex);
+          let props;
+          if (i === fnIndex) {
+            props = { xPercent: 0, z: 0, scale: 1, rotateY: 0, opacity: 1, zIndex: 3 };
+          } else if (i === prevIdx) {
+            props = { xPercent: -spread, z: -90, scale: 0.88, rotateY: 10, opacity: 0.48, zIndex: 2 };
+          } else if (i === nextIdx) {
+            props = { xPercent: spread, z: -90, scale: 0.88, rotateY: -10, opacity: 0.48, zIndex: 2 };
+          } else {
+            props = { xPercent: 0, z: -180, scale: 0.76, rotateY: 0, opacity: 0, zIndex: 1 };
+          }
+
+          if (hasGSAP) {
+            gsap.to(card, { ...props, duration: immediate ? 0 : 0.55, ease: 'power3.out' });
+          } else {
+            card.style.opacity = props.opacity;
+            card.style.zIndex = props.zIndex;
+            card.style.transform = `translate3d(${props.xPercent}%, 0, ${props.z}px) scale(${props.scale}) rotateY(${props.rotateY}deg)`;
+          }
         });
 
         Array.from(fnDotsWrap.children).forEach((dot, i) => {
@@ -2331,33 +2360,39 @@
         });
       }
 
+      function setFnIndex(nextIdx) {
+        fnIndex = (nextIdx + fnCards.length) % fnCards.length;
+        layoutFnCards(false);
+      }
+
+      layoutFnCards(true);
+      window.addEventListener('resize', () => layoutFnCards(true));
       document.getElementById('fn-prev').addEventListener('click', () => setFnIndex(fnIndex - 1));
       document.getElementById('fn-next').addEventListener('click', () => setFnIndex(fnIndex + 1));
 
-      // Touch swipe for Functions
-      let fnTouchStartX = null;
+      // Unified Pointer/Touch swipe for Functions
+      let fnPointerX = null;
       const fnCarousel = document.getElementById('fn-carousel');
-      fnCarousel.addEventListener('touchstart', (e) => {
-        fnTouchStartX = e.touches[0].clientX;
-      }, { passive: true });
-      fnCarousel.addEventListener('touchend', (e) => {
-        if (fnTouchStartX === null) return;
-        const dx = e.changedTouches[0].clientX - fnTouchStartX;
-        if (Math.abs(dx) > 40) {
-          setFnIndex(dx < 0 ? fnIndex + 1 : fnIndex - 1);
-        }
-        fnTouchStartX = null;
-      }, { passive: true });
+      fnCarousel.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        fnPointerX = e.clientX;
+      });
+      fnCarousel.addEventListener('pointerup', (e) => {
+        if (fnPointerX === null) return;
+        const dx = e.clientX - fnPointerX;
+        if (Math.abs(dx) > 36) setFnIndex(dx < 0 ? fnIndex + 1 : fnIndex - 1);
+        fnPointerX = null;
+      });
+      fnCarousel.addEventListener('pointercancel', () => { fnPointerX = null; });
 
       /* ----------------------------------------------------------
-         7. PAGE 5: OUR STORY PHOTO GALLERY CAROUSEL
+         7. PAGE 5: OUR STORY PHOTO GALLERY (GSAP + POINTER)
          ---------------------------------------------------------- */
       const galTrack = document.getElementById('gallery-track');
       const galSlides = Array.from(galTrack.children);
       const galDotsWrap = document.getElementById('gal-dots');
       let galIndex = 0;
 
-      // Graceful fallback if photo file is not yet placed in photos/
       galSlides.forEach((slide) => {
         const img = slide.querySelector('img');
         if (img) {
@@ -2378,9 +2413,13 @@
       });
 
       function setGalIndex(nextIdx) {
-        const total = galSlides.length;
-        galIndex = (nextIdx + total) % total;
-        galTrack.style.transform = 'translate3d(-' + (galIndex * 100) + '%, 0, 0)';
+        galIndex = (nextIdx + galSlides.length) % galSlides.length;
+        if (hasGSAP) {
+          gsap.to(galTrack, { xPercent: -(galIndex * 100), duration: 0.6, ease: 'power3.out' });
+        } else {
+          galTrack.style.transition = 'transform 0.55s ease';
+          galTrack.style.transform = `translate3d(-${galIndex * 100}%, 0, 0)`;
+        }
         Array.from(galDotsWrap.children).forEach((dot, i) => {
           dot.classList.toggle('active', i === galIndex);
         });
@@ -2389,19 +2428,19 @@
       document.getElementById('gal-prev').addEventListener('click', () => setGalIndex(galIndex - 1));
       document.getElementById('gal-next').addEventListener('click', () => setGalIndex(galIndex + 1));
 
-      let galTouchStartX = null;
+      let galPointerX = null;
       const galShell = document.getElementById('gallery-shell');
-      galShell.addEventListener('touchstart', (e) => {
-        galTouchStartX = e.touches[0].clientX;
-      }, { passive: true });
-      galShell.addEventListener('touchend', (e) => {
-        if (galTouchStartX === null) return;
-        const dx = e.changedTouches[0].clientX - galTouchStartX;
-        if (Math.abs(dx) > 40) {
-          setGalIndex(dx < 0 ? galIndex + 1 : galIndex - 1);
-        }
-        galTouchStartX = null;
-      }, { passive: true });
+      galShell.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        galPointerX = e.clientX;
+      });
+      galShell.addEventListener('pointerup', (e) => {
+        if (galPointerX === null) return;
+        const dx = e.clientX - galPointerX;
+        if (Math.abs(dx) > 36) setGalIndex(dx < 0 ? galIndex + 1 : galIndex - 1);
+        galPointerX = null;
+      });
+      galShell.addEventListener('pointercancel', () => { galPointerX = null; });
 
       /* ----------------------------------------------------------
          8. PAGE 6: FLOATING GOLDEN PARTICLES
@@ -2489,7 +2528,7 @@
         }
         document.body.removeChild(ta);
       }
-    })();
+    });
   </script>
 </body>
 </html>
