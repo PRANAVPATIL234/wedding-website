@@ -16,7 +16,7 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body class="book-locked">
 
@@ -32,14 +32,20 @@
   <nav id="floating-nav" class="floating-nav" aria-label="Invitation sections">
     <a href="#page-invitation" class="nav-monogram">S &amp; M</a>
     <div class="nav-links">
-      <a href="#page-invitation" class="nav-link active" data-section="page-invitation">Invitation</a>
-      <a href="#page-scroll" class="nav-link" data-section="page-scroll">Date</a>
-      <a href="#page-functions" class="nav-link" data-section="page-functions">Functions</a>
-      <a href="#page-gallery" class="nav-link" data-section="page-gallery">Story</a>
-      <a href="#page-venue" class="nav-link" data-section="page-venue">Venue</a>
+      <a href="#page-invitation" class="nav-link active" data-section="page-invitation" data-i18n="nav_invite">Invitation</a>
+      <a href="#page-scroll" class="nav-link" data-section="page-scroll" data-i18n="nav_date">Date</a>
+      <a href="#page-functions" class="nav-link" data-section="page-functions" data-i18n="nav_functions">Functions</a>
+      <a href="#page-gallery" class="nav-link" data-section="page-gallery" data-i18n="nav_story">Story</a>
+      <a href="#page-venue" class="nav-link" data-section="page-venue" data-i18n="nav_venue">Venue</a>
     </div>
-    <a href="#page-venue" class="nav-cta">Directions</a>
+    <a href="#page-venue" class="nav-cta" data-i18n="nav_directions">Directions</a>
   </nav>
+
+  <!-- Floating Bilingual Toggle (EN | मराठी) -->
+  <div id="lang-toggle" class="lang-toggle" role="group" aria-label="Language switcher">
+    <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="mr" aria-pressed="false">मराठी</button>
+  </div>
 
   <!-- Floating Gold Music Toggle -->
   <button id="music-toggle" class="music-toggle" type="button" aria-label="Toggle wedding music" title="Play / Pause Music">
@@ -60,9 +66,9 @@
         <!-- Inner Revealed Page -->
         <div class="book-inner-page">
           <p class="devanagari" style="color: var(--wine); font-weight: 600; font-size: 0.95rem; margin-bottom: 8px;">|| श्री गजानन प्रसन्न ||</p>
-          <p style="font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px;">Shubh Vivah</p>
-          <h2 class="serif" style="color: var(--wine); font-size: 1.65rem; line-height: 1.25;">Shubham<br /><span style="font-style: italic; font-size: 1.15rem; color: var(--gold-dark);">&amp;</span><br />Mrunal</h2>
-          <p style="margin-top: 14px; font-size: 0.82rem; color: var(--text-muted);">Wednesday, 27th January 2027</p>
+          <p data-i18n="book_inner_shubh" style="font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px;">Shubh Vivah</p>
+          <h2 class="serif" data-i18n-html="book_inner_names" style="color: var(--wine); font-size: 1.65rem; line-height: 1.25;">Shubham<br /><span style="font-style: italic; font-size: 1.15rem; color: var(--gold-dark);">&amp;</span><br />Mrunal</h2>
+          <p data-i18n="book_inner_date" style="margin-top: 14px; font-size: 0.82rem; color: var(--text-muted);">Wednesday, 27th January 2027</p>
         </div>
 
         <!-- 3D Front Cover -->
@@ -108,16 +114,16 @@
             </div>
 
             <div class="book-monogram">
-              <div class="book-subtitle">Royal Wedding Invitation</div>
-              <h1 class="book-names">
+              <div class="book-subtitle" data-i18n="book_subtitle">Royal Wedding Invitation</div>
+              <h1 class="book-names" data-i18n-html="book_names">
                 Shubham
                 <span class="amp">&amp;</span>
                 Mrunal
               </h1>
-              <div class="book-date-pill">27 • 01 • 2027</div>
+              <div class="book-date-pill" data-i18n="book_date">27 • 01 • 2027</div>
             </div>
 
-            <div style="font-size: 0.68rem; letter-spacing: 0.2em; color: rgba(245, 230, 179, 0.85); text-transform: uppercase;">
+            <div data-i18n="book_place" style="font-size: 0.68rem; letter-spacing: 0.2em; color: rgba(245, 230, 179, 0.85); text-transform: uppercase;">
               Kolhapur • Maharashtra
             </div>
           </div>
@@ -130,7 +136,7 @@
     </div>
 
     <div class="tap-prompt" aria-hidden="true">
-      <span>Tap the Book to Open</span>
+      <span data-i18n="book_tap">Tap the Book to Open</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </div>
   </div>
@@ -155,7 +161,7 @@
           <circle cx="174" cy="22" r="1.8" fill="#C5A059"/>
         </svg>
 
-        <div class="chapter-badge invite-stagger">I &middot; The Invitation</div>
+        <div class="chapter-badge invite-stagger" data-i18n="ch_1">I &middot; The Invitation</div>
 
         <p class="auspicious-header invite-stagger">
           || श्री गजानन प्रसन्न || श्री व्यंकटेश प्रसन्न || श्री चंद्रला परमेश्वरी प्रसन्न ||
@@ -168,11 +174,11 @@
           <path d="M28 61H52" stroke="#C5A059" stroke-width="2" stroke-linecap="round"/>
         </svg>
 
-        <p class="together-text invite-stagger">Together with Their Families</p>
+        <p class="together-text invite-stagger" data-i18n="together">Together with Their Families</p>
 
         <div class="person-block invite-stagger">
-          <h2 class="person-name">Shubham Avadhut Kulkarni</h2>
-          <p class="parents-info">
+          <h2 class="person-name" data-i18n="groom_name">Shubham Avadhut Kulkarni</h2>
+          <p class="parents-info" data-i18n-html="groom_parents">
             Son of <strong>Sau. Shraddha &amp; Shri. Avadhut Bapurao Kulkarni</strong><br />
             (Grandson of Late Shri. Bapu Hari Kulkarni &amp; Smt. Vandana Bapurao Kulkarni, Kolhapur)
           </p>
@@ -181,8 +187,8 @@
         <div class="weds-badge invite-stagger" aria-hidden="true">&amp;</div>
 
         <div class="person-block invite-stagger">
-          <h2 class="person-name">Mrunal Mahesh Kumbhojkar</h2>
-          <p class="parents-info">
+          <h2 class="person-name" data-i18n="bride_name">Mrunal Mahesh Kumbhojkar</h2>
+          <p class="parents-info" data-i18n-html="bride_parents">
             Daughter of <strong>Sau. Uma &amp; Shri. Mahesh Rameshwar Kumbhojkar</strong> (Ichalkaranji)
           </p>
         </div>
@@ -192,7 +198,7 @@
         </p>
 
         <div class="scroll-hint invite-stagger">
-          <span>Scroll to Explore</span>
+          <span data-i18n="scroll_explore">Scroll to Explore</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </div>
       </div>
@@ -201,9 +207,9 @@
     <!-- PAGE 3: INTERACTIVE SAVE THE DATE SCROLL -->
     <section id="page-scroll" class="page-section">
       <div class="container gsap-reveal">
-        <div class="chapter-badge">II &middot; Save The Date</div>
-        <p class="section-kicker">Save The Date</p>
-        <h2 class="section-title">The Auspicious Muhurat</h2>
+        <div class="chapter-badge" data-i18n="ch_2">II &middot; Save The Date</div>
+        <p class="section-kicker" data-i18n="kicker_date">Save The Date</p>
+        <h2 class="section-title" data-i18n="title_date">The Auspicious Muhurat</h2>
         <div class="ornate-divider">
           <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
             <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
@@ -217,13 +223,13 @@
           <div class="scroll-rod"></div>
 
           <div class="scroll-parchment" id="scroll-parchment">
-            <p class="scroll-closed-label">A Royal Announcement Awaits Inside…</p>
+            <p class="scroll-closed-label" data-i18n="scroll_closed">A Royal Announcement Awaits Inside…</p>
 
             <div class="scroll-revealed-content" id="scroll-revealed">
               <p class="devanagari" style="color: var(--gold-dark); font-size: 1rem; font-weight: 600; margin-bottom: 6px;">|| शुभ विवाह ||</p>
-              <h3 class="save-date-main">Wednesday, 27th January 2027</h3>
-              <p class="save-date-panchang">Miti Paush Krishna 6, Shake 1948</p>
-              <div class="muhurat-pill">Muhurat: 12:34 PM (दुपारी १२ वा. ३४ मि.)</div>
+              <h3 class="save-date-main" data-i18n="save_date_main">Wednesday, 27th January 2027</h3>
+              <p class="save-date-panchang" data-i18n="save_date_panchang">Miti Paush Krishna 6, Shake 1948</p>
+              <div class="muhurat-pill" data-i18n="muhurat_pill">Muhurat: 12:34 PM (दुपारी १२ वा. ३४ मि.)</div>
 
               <div class="countdown-grid" aria-label="Wedding Countdown">
                 <div class="countdown-dial">
@@ -232,7 +238,7 @@
                     <circle class="countdown-ring-fill" id="cd-ring-days" cx="50" cy="50" r="42"></circle>
                   </svg>
                   <div class="countdown-num" id="cd-days">00</div>
-                  <div class="countdown-label">Days</div>
+                  <div class="countdown-label" data-i18n="cd_days">Days</div>
                 </div>
                 <div class="countdown-dial">
                   <svg class="countdown-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
@@ -240,7 +246,7 @@
                     <circle class="countdown-ring-fill" id="cd-ring-hours" cx="50" cy="50" r="42"></circle>
                   </svg>
                   <div class="countdown-num" id="cd-hours">00</div>
-                  <div class="countdown-label">Hours</div>
+                  <div class="countdown-label" data-i18n="cd_hours">Hours</div>
                 </div>
                 <div class="countdown-dial">
                   <svg class="countdown-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
@@ -248,7 +254,7 @@
                     <circle class="countdown-ring-fill" id="cd-ring-mins" cx="50" cy="50" r="42"></circle>
                   </svg>
                   <div class="countdown-num" id="cd-mins">00</div>
-                  <div class="countdown-label">Minutes</div>
+                  <div class="countdown-label" data-i18n="cd_mins">Minutes</div>
                 </div>
                 <div class="countdown-dial">
                   <svg class="countdown-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
@@ -256,16 +262,16 @@
                     <circle class="countdown-ring-fill" id="cd-ring-secs" cx="50" cy="50" r="42"></circle>
                   </svg>
                   <div class="countdown-num" id="cd-secs">00</div>
-                  <div class="countdown-label">Seconds</div>
+                  <div class="countdown-label" data-i18n="cd_secs">Seconds</div>
                 </div>
               </div>
 
               <div class="calendar-actions">
                 <button type="button" id="btn-download-ics" class="btn-luxury">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                  Add to Calendar (.ics)
+                  <span data-i18n="btn_ics">Add to Calendar (.ics)</span>
                 </button>
-                <a id="btn-google-cal" class="btn-luxury btn-outline" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shubham+%26+Mrunal+Wedding+(Shubh+Vivah)&amp;dates=20270127T070400Z/20270127T113000Z&amp;details=Shubh+Vivah+of+Shubham+Avadhut+Kulkarni+%26+Mrunal+Mahesh+Kumbhojkar.+Muhurat+at+12:34+PM+IST.&amp;location=Shubhankaroti+Mangal+Karyalaya%2C+Tilawani%2C+Ichalkaranji+Road%2C+Dist.+Kolhapur%2C+Maharashtra">
+                <a id="btn-google-cal" class="btn-luxury btn-outline" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shubham+%26+Mrunal+Wedding+(Shubh+Vivah)&amp;dates=20270127T070400Z/20270127T113000Z&amp;details=Shubh+Vivah+of+Shubham+Avadhut+Kulkarni+%26+Mrunal+Mahesh+Kumbhojkar.+Muhurat+at+12:34+PM+IST.&amp;location=Shubhankaroti+Mangal+Karyalaya%2C+Tilawani%2C+Ichalkaranji+Road%2C+Dist.+Kolhapur%2C+Maharashtra" data-i18n="btn_gcal">
                   Google Calendar
                 </a>
               </div>
@@ -281,7 +287,7 @@
             <div class="tassel-skirt"></div>
             <div class="tassel-cue">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-              <span>Pull or Tap the Tassel</span>
+              <span data-i18n="tassel_cue">Pull or Tap the Tassel</span>
             </div>
           </div>
         </div>
@@ -291,9 +297,9 @@
     <!-- PAGE 4: WEDDING FUNCTIONS (3D SWIPEABLE CAROUSEL) -->
     <section id="page-functions" class="page-section">
       <div class="container gsap-reveal">
-        <div class="chapter-badge">III &middot; Celebrations</div>
-        <p class="section-kicker">Celebrations</p>
-        <h2 class="section-title">Wedding Functions</h2>
+        <div class="chapter-badge" data-i18n="ch_3">III &middot; Celebrations</div>
+        <p class="section-kicker" data-i18n="kicker_fn">Celebrations</p>
+        <h2 class="section-title" data-i18n="title_fn">Wedding Functions</h2>
         <div class="ornate-divider">
           <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
             <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
@@ -304,9 +310,9 @@
         </div>
 
         <div class="fn-tabs" id="fn-tabs" role="tablist" aria-label="Select wedding function">
-          <button type="button" class="fn-tab-btn active" role="tab" aria-selected="true" data-fn-index="0">Sangeet</button>
-          <button type="button" class="fn-tab-btn" role="tab" aria-selected="false" data-fn-index="1">Vidhi</button>
-          <button type="button" class="fn-tab-btn" role="tab" aria-selected="false" data-fn-index="2">Muhurt</button>
+          <button type="button" class="fn-tab-btn active" role="tab" aria-selected="true" data-fn-index="0" data-i18n="tab_sangeet">Sangeet</button>
+          <button type="button" class="fn-tab-btn" role="tab" aria-selected="false" data-fn-index="1" data-i18n="tab_vidhi">Vidhi</button>
+          <button type="button" class="fn-tab-btn" role="tab" aria-selected="false" data-fn-index="2" data-i18n="tab_muhurt">Muhurt</button>
         </div>
 
         <div class="carousel-3d-wrap" id="fn-carousel">
@@ -321,28 +327,28 @@
                   <path d="M48 48C48 43 52 38 52 33C52 38 56 43 56 48C56 50.5 54.2 52 52 52C49.8 52 48 50.5 48 48Z" fill="#059669" fill-opacity="0.3" stroke="#047857" stroke-width="1.5"/>
                 </svg>
               </div>
-              <h3 class="fn-title">Sangeet</h3>
+              <h3 class="fn-title" data-i18n="fn1_title">Sangeet</h3>
               <div class="fn-meta">
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Day &amp; Date</span>
-                  <span>Tuesday, 26th January 2027</span>
+                  <span class="fn-meta-label" data-i18n="lbl_date">Day &amp; Date</span>
+                  <span data-i18n="fn1_date">Tuesday, 26th January 2027</span>
                 </div>
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Time</span>
-                  <span>7:00 PM onwards</span>
+                  <span class="fn-meta-label" data-i18n="lbl_time">Time</span>
+                  <span data-i18n="fn1_time">7:00 PM onwards</span>
                 </div>
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Venue</span>
-                  <span>Shubhankaroti Mangal Karyalaya, Tilawani</span>
+                  <span class="fn-meta-label" data-i18n="lbl_venue">Venue</span>
+                  <span data-i18n="fn1_venue">Shubhankaroti Mangal Karyalaya, Tilawani</span>
                 </div>
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Dress Code</span>
-                  <span>Festive Ethnic / Indo-Western</span>
+                  <span class="fn-meta-label" data-i18n="lbl_dress">Dress Code</span>
+                  <span data-i18n="fn1_dress">Festive Ethnic / Indo-Western</span>
                 </div>
               </div>
               <div class="theme-badge">
                 <span class="theme-swatch" style="background: linear-gradient(135deg, #059669, #D4AF37);"></span>
-                <span>Theme: Emerald Green &amp; Gold</span>
+                <span data-i18n="fn1_theme">Theme: Emerald Green &amp; Gold</span>
               </div>
             </article>
 
@@ -355,28 +361,28 @@
                   <circle cx="32" cy="32" r="7" fill="#FDE047" stroke="#D97706" stroke-width="1.5"/>
                 </svg>
               </div>
-              <h3 class="fn-title">Vidhi</h3>
+              <h3 class="fn-title" data-i18n="fn2_title">Vidhi</h3>
               <div class="fn-meta">
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Day &amp; Date</span>
-                  <span>Tuesday, 26th January 2027</span>
+                  <span class="fn-meta-label" data-i18n="lbl_date">Day &amp; Date</span>
+                  <span data-i18n="fn2_date">Tuesday, 26th January 2027</span>
                 </div>
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Time</span>
-                  <span>10:30 AM onwards</span>
+                  <span class="fn-meta-label" data-i18n="lbl_time">Time</span>
+                  <span data-i18n="fn2_time">10:30 AM onwards</span>
                 </div>
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Venue</span>
-                  <span>Shubhankaroti Lawns, Tilawani</span>
+                  <span class="fn-meta-label" data-i18n="lbl_venue">Venue</span>
+                  <span data-i18n="fn2_venue">Shubhankaroti Lawns, Tilawani</span>
                 </div>
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Dress Code</span>
-                  <span>Traditional Yellow &amp; Marigold</span>
+                  <span class="fn-meta-label" data-i18n="lbl_dress">Dress Code</span>
+                  <span data-i18n="fn2_dress">Traditional Yellow &amp; Marigold</span>
                 </div>
               </div>
               <div class="theme-badge">
                 <span class="theme-swatch" style="background: linear-gradient(135deg, #FACC15, #F97316);"></span>
-                <span>Theme: Yellow &amp; Orange</span>
+                <span data-i18n="fn2_theme">Theme: Yellow &amp; Orange</span>
               </div>
             </article>
 
@@ -390,28 +396,28 @@
                   <path d="M26 46H38L36 50H28L26 46Z" fill="#D4AF37"/>
                 </svg>
               </div>
-              <h3 class="fn-title">Muhurt</h3>
+              <h3 class="fn-title" data-i18n="fn3_title">Muhurt</h3>
               <div class="fn-meta">
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Day &amp; Date</span>
-                  <span>Wednesday, 27th January 2027</span>
+                  <span class="fn-meta-label" data-i18n="lbl_date">Day &amp; Date</span>
+                  <span data-i18n="fn3_date">Wednesday, 27th January 2027</span>
                 </div>
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Time</span>
-                  <span>Baraat at 11:00 AM • Muhurat at 12:34 PM</span>
+                  <span class="fn-meta-label" data-i18n="lbl_time">Time</span>
+                  <span data-i18n="fn3_time">Baraat at 11:00 AM • Muhurat at 12:34 PM</span>
                 </div>
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Venue</span>
-                  <span>Shubhankaroti Mangal Karyalaya, Multipurpose Hall</span>
+                  <span class="fn-meta-label" data-i18n="lbl_venue">Venue</span>
+                  <span data-i18n="fn3_venue">Shubhankaroti Mangal Karyalaya, Multipurpose Hall</span>
                 </div>
                 <div class="fn-meta-row">
-                  <span class="fn-meta-label">Dress Code</span>
-                  <span>Traditional Maharashtrian (Pheta &amp; Paithani)</span>
+                  <span class="fn-meta-label" data-i18n="lbl_dress">Dress Code</span>
+                  <span data-i18n="fn3_dress">Traditional Maharashtrian (Pheta &amp; Paithani)</span>
                 </div>
               </div>
               <div class="theme-badge">
                 <span class="theme-swatch" style="background: linear-gradient(135deg, #6e1f2f, #FAF6F0, #D4AF37);"></span>
-                <span>Theme: Royal Maroon, Ivory &amp; Gold</span>
+                <span data-i18n="fn3_theme">Theme: Royal Maroon, Ivory &amp; Gold</span>
               </div>
             </article>
           </div>
@@ -432,9 +438,9 @@
     <!-- PAGE 5: OUR STORY (PHOTO GALLERY) -->
     <section id="page-gallery" class="page-section">
       <div class="container gsap-reveal">
-        <div class="chapter-badge">IV &middot; Our Story</div>
-        <p class="section-kicker">Cherished Moments</p>
-        <h2 class="section-title">Our Story</h2>
+        <div class="chapter-badge" data-i18n="ch_4">IV &middot; Our Story</div>
+        <p class="section-kicker" data-i18n="kicker_story">Cherished Moments</p>
+        <h2 class="section-title" data-i18n="title_story">Our Story</h2>
         <div class="ornate-divider">
           <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
             <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
@@ -454,7 +460,7 @@
                   <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
                   <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/photo1.jpg</p>
                 </div>
-                <div class="gallery-caption"><p>“Two hearts, one promise, and a lifetime of togetherness.”</p></div>
+                <div class="gallery-caption"><p data-i18n="cap_1">“Two hearts, one promise, and a lifetime of togetherness.”</p></div>
               </div>
 
               <div class="gallery-slide">
@@ -463,7 +469,7 @@
                   <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
                   <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/photo2.jpg</p>
                 </div>
-                <div class="gallery-caption"><p>“In every smile, we found our forever.”</p></div>
+                <div class="gallery-caption"><p data-i18n="cap_2">“In every smile, we found our forever.”</p></div>
               </div>
 
               <div class="gallery-slide">
@@ -472,7 +478,7 @@
                   <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
                   <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/photo3.jpg</p>
                 </div>
-                <div class="gallery-caption"><p>“Walking hand in hand towards a blessed new beginning.”</p></div>
+                <div class="gallery-caption"><p data-i18n="cap_3">“Walking hand in hand towards a blessed new beginning.”</p></div>
               </div>
 
               <div class="gallery-slide">
@@ -481,7 +487,7 @@
                   <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
                   <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/photo4.jpg</p>
                 </div>
-                <div class="gallery-caption"><p>“Written in the stars, sealed with our families’ blessings.”</p></div>
+                <div class="gallery-caption"><p data-i18n="cap_4">“Written in the stars, sealed with our families’ blessings.”</p></div>
               </div>
 
               <div class="gallery-slide">
@@ -490,7 +496,7 @@
                   <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
                   <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/photo5.jpg</p>
                 </div>
-                <div class="gallery-caption"><p>“Counting down the days until we say I do — 27.01.2027.”</p></div>
+                <div class="gallery-caption"><p data-i18n="cap_5">“Counting down the days until we say I do — 27.01.2027.”</p></div>
               </div>
             </div>
           </div>
@@ -531,12 +537,12 @@
 
       <div class="container gsap-reveal">
         <div class="blessings-card">
-          <div class="chapter-badge chapter-badge--light">V &middot; Blessings</div>
-          <p class="section-kicker" style="color: var(--gold-light);">Heartfelt Blessings</p>
+          <div class="chapter-badge chapter-badge--light" data-i18n="ch_5">V &middot; Blessings</div>
+          <p class="section-kicker" data-i18n="kicker_blessings" style="color: var(--gold-light);">Heartfelt Blessings</p>
           <p class="special-note-marathi gold-shimmer">
             “आपली उपस्थिती हाच मोलाचा आहेर — कृपया आहेर किंवा पुष्पगुच्छ आणू नये.”
           </p>
-          <p class="special-note-en">
+          <p class="special-note-en" data-i18n="blessings_en">
             “Your presence is our greatest gift; kindly no gifts or bouquets.”
           </p>
 
@@ -544,7 +550,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="#D4AF37" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
           </div>
 
-          <p class="family-closing">
+          <p class="family-closing" data-i18n-html="family_closing">
             With love and warm regards,<br />
             <strong>Sau. Shraddha Avadhut Kulkarni</strong>, <strong>Shri. Avadhut Bapurao Kulkarni</strong>, <strong>Smt. Vandana Bapurao Kulkarni</strong>,<br />
             and the entire <strong>Kulkarni, Jamdar, Padhye, Dixit, and Kotekar</strong> families.
@@ -556,9 +562,9 @@
     <!-- PAGE 7: WEDDING VENUE & DIRECTIONS -->
     <section id="page-venue" class="page-section">
       <div class="container gsap-reveal">
-        <div class="chapter-badge">VI &middot; The Venue</div>
-        <p class="section-kicker">Venue &amp; Directions</p>
-        <h2 class="section-title">The Royal Venue</h2>
+        <div class="chapter-badge" data-i18n="ch_6">VI &middot; The Venue</div>
+        <p class="section-kicker" data-i18n="kicker_venue">Venue &amp; Directions</p>
+        <h2 class="section-title" data-i18n="title_venue">The Royal Venue</h2>
         <div class="ornate-divider">
           <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
             <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
@@ -570,22 +576,22 @@
 
         <div class="venue-card">
           <div>
-            <h3 class="venue-name">Shubhankaroti Mangal Karyalaya</h3>
-            <p style="font-weight: 600; color: var(--gold-dark); font-size: 0.92rem; margin-bottom: 10px;">
+            <h3 class="venue-name" data-i18n="venue_name">Shubhankaroti Mangal Karyalaya</h3>
+            <p data-i18n="venue_hall" style="font-weight: 600; color: var(--gold-dark); font-size: 0.92rem; margin-bottom: 10px;">
               Multipurpose Hall (Dandage Bandhu)
             </p>
-            <p class="venue-address" id="venue-address-text">
+            <p class="venue-address" id="venue-address-text" data-i18n="venue_addr">
               Gat No. 5, Near Auto Assemblies, Laxmi Industrial Estate Road, Tilawani, Ichalkaranji Road, Dist. Kolhapur, Maharashtra
             </p>
 
             <div class="venue-actions">
               <a class="btn-luxury" href="https://maps.google.com/?q=Shubhankaroti+Mangal+Karyalaya+Tilawani+Ichalkaranji+Road+Kolhapur" target="_blank" rel="noopener noreferrer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-                Get Directions
+                <span data-i18n="btn_directions">Get Directions</span>
               </a>
               <button type="button" id="btn-copy-address" class="btn-luxury btn-outline">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                Copy Address
+                <span data-i18n="btn_copy">Copy Address</span>
               </button>
             </div>
           </div>
@@ -607,7 +613,7 @@
                 <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/>
                 <circle cx="12" cy="10" r="2.5" fill="#F5E6B3"/>
               </svg>
-              <span class="map-badge-label">Tap to Open Google Maps</span>
+              <span class="map-badge-label" data-i18n="map_badge">Tap to Open Google Maps</span>
             </div>
           </a>
         </div>
@@ -641,9 +647,9 @@
 
           <div class="colophon-crest" aria-hidden="true">S &amp; M</div>
 
-          <h2 class="closing-headline">WE CAN’T WAIT TO CELEBRATE WITH YOU!</h2>
+          <h2 class="closing-headline" data-i18n="closing_headline">WE CAN’T WAIT TO CELEBRATE WITH YOU!</h2>
 
-          <p class="closing-thankyou">
+          <p class="closing-thankyou" data-i18n="closing_thankyou">
             With heartfelt gratitude for your love, laughter, and blessings as we begin our forever together.
           </p>
 
@@ -656,9 +662,9 @@
             </svg>
           </div>
 
-          <p class="closing-couple">Shubham &amp; Mrunal</p>
-          <p class="closing-families">Kulkarni &amp; Kumbhojkar Families</p>
-          <p class="closing-footer-date">27th January 2027 • Tilawani, Kolhapur</p>
+          <p class="closing-couple" data-i18n="closing_couple">Shubham &amp; Mrunal</p>
+          <p class="closing-families" data-i18n="closing_families">Kulkarni &amp; Kumbhojkar Families</p>
+          <p class="closing-footer-date" data-i18n="closing_date">27th January 2027 • Tilawani, Kolhapur</p>
         </div>
       </div>
     </section>
@@ -667,6 +673,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
 
-  <script defer src="./script.js?v=3"></script>
+  <script defer src="./script.js?v=4"></script>
 </body>
 </html>
