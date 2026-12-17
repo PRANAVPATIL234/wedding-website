@@ -416,7 +416,7 @@ window.addEventListener('DOMContentLoaded', function () {
     const total = fnCards.length;
     const prevIdx = (fnIndex - 1 + total) % total;
     const nextIdx = (fnIndex + 1) % total;
-    const spread = window.innerWidth >= 768 ? 24 : 13;
+    const spread = window.innerWidth >= 1200 ? 48 : window.innerWidth >= 768 ? 28 : 13;
 
     fnCards.forEach((card, i) => {
       card.classList.toggle('active', i === fnIndex);

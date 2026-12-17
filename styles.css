@@ -1621,7 +1621,7 @@ section.page-section {
 /* Toast Notification */
 .toast {
   position: fixed;
-  bottom: max(24px, env(safe-area-inset-bottom));
+  bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px));
   left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: var(--wine-deep);
@@ -1636,6 +1636,48 @@ section.page-section {
   pointer-events: none;
   z-index: 990;
   transition: opacity 0.3s ease, transform 0.3s var(--ease-luxury);
+}
+
+/* Floating Bilingual Language Toggle (EN | मराठी) */
+.lang-toggle {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: rgba(110, 31, 47, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(74, 18, 29, 0.35);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: rgba(245, 230, 179, 0.78);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.lang-btn[data-lang="mr"] {
+  font-family: var(--font-devanagari);
+  font-size: 0.78rem;
+}
+
+.lang-btn.active {
+  background: var(--gold);
+  color: var(--wine-deep);
 }
 
 .toast.show {
@@ -1671,6 +1713,56 @@ section.page-section {
   }
   .venue-actions {
     justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .book-stage {
+    width: min(400px, 34vw);
+    height: min(560px, 68dvh);
+  }
+  .carousel-3d-wrap {
+    max-width: 520px;
+  }
+  .carousel-3d-stage {
+    height: 490px;
+  }
+  .gallery-shell {
+    max-width: 780px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+  }
+  .invitation-card {
+    max-width: 780px;
+  }
+  .royal-scroll-wrap {
+    max-width: 700px;
+  }
+  .countdown-rings {
+    max-width: 560px;
+  }
+  .carousel-3d-wrap {
+    max-width: 560px;
+  }
+  .gallery-shell {
+    max-width: 840px;
+  }
+  .blessings-card {
+    max-width: 820px;
+  }
+  .venue-card {
+    max-width: 1040px;
+    gap: 36px;
+  }
+  .map-illustrated-card {
+    height: 300px;
+  }
+  .closing-box {
+    max-width: 760px;
   }
 }
 
