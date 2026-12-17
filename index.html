@@ -2366,19 +2366,38 @@
       const audio = document.getElementById('bg-music');
       const musicBtn = document.getElementById('music-toggle');
       let isPlaying = false;
+      let userPausedManually = false;
+      let bookOpened = false;
       let fadeRaf = null;
 
+      function stopAudio() {
+        cancelAnimationFrame(fadeRaf);
+        if (audio) {
+          audio.pause();
+        }
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
+      }
+
       function fadeAudioIn(targetVol = 0.45, durationMs = 2000) {
-        if (!audio) return;
+        if (!audio || document.hidden) return;
         cancelAnimationFrame(fadeRaf);
         audio.volume = 0;
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.then === 'function') {
           playPromise.then(() => {
+            if (document.hidden) {
+              stopAudio();
+              return;
+            }
             isPlaying = true;
             musicBtn.classList.add('playing');
             const start = performance.now();
             function step(now) {
+              if (document.hidden) {
+                stopAudio();
+                return;
+              }
               const progress = Math.min((now - start) / durationMs, 1);
               audio.volume = progress * targetVol;
               if (progress < 1) fadeRaf = requestAnimationFrame(step);
@@ -2394,13 +2413,24 @@
       musicBtn.addEventListener('click', () => {
         if (!audio) return;
         if (isPlaying) {
-          audio.pause();
-          isPlaying = false;
-          musicBtn.classList.remove('playing');
+          userPausedManually = true;
+          stopAudio();
         } else {
+          userPausedManually = false;
           fadeAudioIn(0.45, 900);
         }
       });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopAudio();
+        } else if (bookOpened && !userPausedManually && !isPlaying) {
+          fadeAudioIn(0.45, 900);
+        }
+      });
+
+      window.addEventListener('pagehide', stopAudio);
+      window.addEventListener('beforeunload', stopAudio);
 
       /* ----------------------------------------------------------
          2. GPU-ACCELERATED FALLING PETALS & CELEBRATION CONFETTI
@@ -2481,7 +2511,6 @@
       const bookWrapper = document.getElementById('book-wrapper');
       const bookCover = document.getElementById('book-cover');
       const floatingNav = document.getElementById('floating-nav');
-      let bookOpened = false;
 
       // Gentle idle float on closed book
       let idleTween = null;
