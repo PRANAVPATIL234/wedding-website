@@ -1,24 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Shubham &amp; Mrunal — Royal Wedding Invitation | 27th January 2027</title>
-  <meta name="description" content="You are cordially invited to celebrate the wedding of Shubham Avadhut Kulkarni &amp; Mrunal Mahesh Kumbhojkar on Wednesday, 27th January 2027 at Shubhankaroti Mangal Karyalaya, Tilawani, Kolhapur." />
+  <meta name="description"
+    content="You are cordially invited to celebrate the wedding of Shubham Avadhut Kulkarni &amp; Mrunal Mahesh Kumbhojkar on Wednesday, 27th January 2027 at Shubhankaroti Mangal Karyalaya, Tilawani, Kolhapur." />
   <meta name="theme-color" content="#6e1f2f" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236e1f2f' stroke='%23D4AF37' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='24' font-weight='bold' fill='%23F5E6B3'%3ES%26M%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236e1f2f' stroke='%23D4AF37' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='24' font-weight='bold' fill='%23F5E6B3'%3ES%26M%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet" />
 
   <!-- GSAP 3 + ScrollTrigger for 60fps GPU-accelerated animations -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
 
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
+
 <body class="book-locked">
 
   <!-- Background Music -->
@@ -33,7 +41,8 @@
   <nav id="floating-nav" class="floating-nav" aria-label="Invitation sections">
     <a href="#page-invitation" class="nav-monogram">S &amp; M</a>
     <div class="nav-links">
-      <a href="#page-invitation" class="nav-link active" data-section="page-invitation" data-i18n="nav_invite">Invitation</a>
+      <a href="#page-invitation" class="nav-link active" data-section="page-invitation"
+        data-i18n="nav_invite">Invitation</a>
       <a href="#page-scroll" class="nav-link" data-section="page-scroll" data-i18n="nav_date">Date</a>
       <a href="#page-functions" class="nav-link" data-section="page-functions" data-i18n="nav_functions">Functions</a>
       <a href="#page-gallery" class="nav-link" data-section="page-gallery" data-i18n="nav_story">Story</a>
@@ -49,7 +58,8 @@
   </div>
 
   <!-- Floating Gold Music Toggle -->
-  <button id="music-toggle" class="music-toggle" type="button" aria-label="Toggle wedding music" title="Play / Pause Music">
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Toggle wedding music"
+    title="Play / Pause Music">
     <span class="music-bars" aria-hidden="true">
       <span></span><span></span><span></span><span></span>
     </span>
@@ -66,10 +76,16 @@
       <div class="book-wrapper" id="book-wrapper">
         <!-- Inner Revealed Page -->
         <div class="book-inner-page">
-          <p class="devanagari" style="color: var(--wine); font-weight: 600; font-size: 0.95rem; margin-bottom: 8px;">|| श्री गजानन प्रसन्न ||</p>
-          <p data-i18n="book_inner_shubh" style="font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px;">Shubh Vivah</p>
-          <h2 class="serif" data-i18n-html="book_inner_names" style="color: var(--wine); font-size: 1.65rem; line-height: 1.25;">Shubham<br /><span style="font-style: italic; font-size: 1.15rem; color: var(--gold-dark);">&amp;</span><br />Mrunal</h2>
-          <p data-i18n="book_inner_date" style="margin-top: 14px; font-size: 0.82rem; color: var(--text-muted);">Wednesday, 27th January 2027</p>
+          <p class="devanagari" style="color: var(--wine); font-weight: 600; font-size: 0.95rem; margin-bottom: 8px;">||
+            श्री गजानन प्रसन्न ||</p>
+          <p data-i18n="book_inner_shubh"
+            style="font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px;">
+            Shubh Vivah</p>
+          <h2 class="serif" data-i18n-html="book_inner_names"
+            style="color: var(--wine); font-size: 1.65rem; line-height: 1.25;">Shubham<br /><span
+              style="font-style: italic; font-size: 1.15rem; color: var(--gold-dark);">&amp;</span><br />Mrunal</h2>
+          <p data-i18n="book_inner_date" style="margin-top: 14px; font-size: 0.82rem; color: var(--text-muted);">
+            Wednesday, 27th January 2027</p>
         </div>
 
         <!-- 3D Front Cover -->
@@ -79,37 +95,39 @@
 
             <!-- 3D Floral Corner Accents -->
             <svg class="corner-floral tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
-              <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.75"/>
-              <circle cx="14" cy="14" r="4" fill="#F8E8EC"/>
-              <circle cx="28" cy="10" r="2.5" fill="#D4AF37"/>
-              <circle cx="10" cy="28" r="2.5" fill="#D4AF37"/>
+              <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85" />
+              <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.75" />
+              <circle cx="14" cy="14" r="4" fill="#F8E8EC" />
+              <circle cx="28" cy="10" r="2.5" fill="#D4AF37" />
+              <circle cx="10" cy="28" r="2.5" fill="#D4AF37" />
             </svg>
             <svg class="corner-floral tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
-              <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.75"/>
-              <circle cx="14" cy="14" r="4" fill="#F8E8EC"/>
+              <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85" />
+              <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.75" />
+              <circle cx="14" cy="14" r="4" fill="#F8E8EC" />
             </svg>
             <svg class="corner-floral bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
-              <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.75"/>
-              <circle cx="14" cy="14" r="4" fill="#F8E8EC"/>
+              <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85" />
+              <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.75" />
+              <circle cx="14" cy="14" r="4" fill="#F8E8EC" />
             </svg>
             <svg class="corner-floral br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
-              <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.75"/>
-              <circle cx="14" cy="14" r="4" fill="#F8E8EC"/>
+              <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85" />
+              <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.75" />
+              <circle cx="14" cy="14" r="4" fill="#F8E8EC" />
             </svg>
 
             <div style="text-align: center;">
               <!-- Golden Ganesh Ji Emblem -->
               <svg class="book-ganesh" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                <circle cx="40" cy="40" r="36" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="3 3"/>
-                <path d="M40 16C34 16 30 20 30 25C30 28 32 30 34 31C28 33 24 38 24 44C24 51 30 56 38 56C40 56 42 56 44 55C46 54 48 52 48 49C48 47 46 45 44 45C42 45 41 47 42 49C42 50 40 51 38 51C34 51 31 48 31 44C31 40 34 37 39 36C41 36 43 37 44 39C45 41 45 44 43 46" stroke="#F5E6B3" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M35 23C37 21 43 21 45 23" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
-                <path d="M26 35C22 33 20 38 23 42" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
-                <path d="M54 35C58 33 60 38 57 42" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
-                <path d="M28 61H52" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="40" cy="40" r="36" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="3 3" />
+                <path
+                  d="M40 16C34 16 30 20 30 25C30 28 32 30 34 31C28 33 24 38 24 44C24 51 30 56 38 56C40 56 42 56 44 55C46 54 48 52 48 49C48 47 46 45 44 45C42 45 41 47 42 49C42 50 40 51 38 51C34 51 31 48 31 44C31 40 34 37 39 36C41 36 43 37 44 39C45 41 45 44 43 46"
+                  stroke="#F5E6B3" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M35 23C37 21 43 21 45 23" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+                <path d="M26 35C22 33 20 38 23 42" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+                <path d="M54 35C58 33 60 38 57 42" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+                <path d="M28 61H52" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
               </svg>
               <div class="book-auspicious">|| श्री गजानन प्रसन्न ||</div>
             </div>
@@ -124,7 +142,8 @@
               <div class="book-date-pill" data-i18n="book_date">27 • 01 • 2027</div>
             </div>
 
-            <div data-i18n="book_place" style="font-size: 0.68rem; letter-spacing: 0.2em; color: rgba(245, 230, 179, 0.85); text-transform: uppercase;">
+            <div data-i18n="book_place"
+              style="font-size: 0.68rem; letter-spacing: 0.2em; color: rgba(245, 230, 179, 0.85); text-transform: uppercase;">
               Kolhapur • Maharashtra
             </div>
           </div>
@@ -138,7 +157,11 @@
 
     <div class="tap-prompt" aria-hidden="true">
       <span data-i18n="book_tap">Tap the Book to Open</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
     </div>
   </div>
 
@@ -155,11 +178,13 @@
       <div class="invitation-card" id="invite-card">
         <!-- Mughal Jharokha Archway Crest -->
         <svg class="jharokha-crest invite-stagger" viewBox="0 0 260 44" fill="none" aria-hidden="true">
-          <path d="M10 40 C48 40 66 26 86 22 C102 18 118 12 130 4 C142 12 158 18 174 22 C194 26 212 40 250 40" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round"/>
-          <path d="M36 40 C66 40 82 30 98 26 C110 23 122 18 130 12 C138 18 150 23 162 26 C178 30 194 40 224 40" stroke="#C5A059" stroke-width="0.9" stroke-opacity="0.65" stroke-linecap="round"/>
-          <circle cx="130" cy="4" r="2.6" fill="#D4AF37"/>
-          <circle cx="86" cy="22" r="1.8" fill="#C5A059"/>
-          <circle cx="174" cy="22" r="1.8" fill="#C5A059"/>
+          <path d="M10 40 C48 40 66 26 86 22 C102 18 118 12 130 4 C142 12 158 18 174 22 C194 26 212 40 250 40"
+            stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M36 40 C66 40 82 30 98 26 C110 23 122 18 130 12 C138 18 150 23 162 26 C178 30 194 40 224 40"
+            stroke="#C5A059" stroke-width="0.9" stroke-opacity="0.65" stroke-linecap="round" />
+          <circle cx="130" cy="4" r="2.6" fill="#D4AF37" />
+          <circle cx="86" cy="22" r="1.8" fill="#C5A059" />
+          <circle cx="174" cy="22" r="1.8" fill="#C5A059" />
         </svg>
 
         <div class="chapter-badge invite-stagger" data-i18n="ch_1">I &middot; The Invitation</div>
@@ -169,10 +194,12 @@
         </p>
 
         <svg class="invite-ganesh invite-stagger" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <circle cx="40" cy="40" r="35" stroke="#C5A059" stroke-width="1.3"/>
-          <path d="M40 17C34 17 30 21 30 26C30 29 32 31 34 32C28 34 24 39 24 45C24 52 30 57 38 57C43 57 47 54 47 50C47 47 45 46 43 46C41 46 40 48 41 50C41 51 39 52 37 52C33 52 31 49 31 45C31 41 34 38 39 37C41 37 43 38 44 40" stroke="#6e1f2f" stroke-width="2.3" stroke-linecap="round"/>
-          <path d="M35 23C37 21 43 21 45 23" stroke="#C5A059" stroke-width="2" stroke-linecap="round"/>
-          <path d="M28 61H52" stroke="#C5A059" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="40" cy="40" r="35" stroke="#C5A059" stroke-width="1.3" />
+          <path
+            d="M40 17C34 17 30 21 30 26C30 29 32 31 34 32C28 34 24 39 24 45C24 52 30 57 38 57C43 57 47 54 47 50C47 47 45 46 43 46C41 46 40 48 41 50C41 51 39 52 37 52C33 52 31 49 31 45C31 41 34 38 39 37C41 37 43 38 44 40"
+            stroke="#6e1f2f" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M35 23C37 21 43 21 45 23" stroke="#C5A059" stroke-width="2" stroke-linecap="round" />
+          <path d="M28 61H52" stroke="#C5A059" stroke-width="2" stroke-linecap="round" />
         </svg>
 
         <p class="together-text invite-stagger" data-i18n="together">Together with Their Families</p>
@@ -200,7 +227,10 @@
 
         <div class="scroll-hint invite-stagger">
           <span data-i18n="scroll_explore">Scroll to Explore</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
         </div>
       </div>
     </section>
@@ -213,10 +243,10 @@
         <h2 class="section-title" data-i18n="title_date">The Auspicious Muhurat</h2>
         <div class="ornate-divider">
           <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
-            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
-            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
-            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
-            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85" />
+            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65" />
+            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65" />
+            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round" />
           </svg>
         </div>
 
@@ -227,7 +257,9 @@
             <p class="scroll-closed-label" data-i18n="scroll_closed">A Royal Announcement Awaits Inside…</p>
 
             <div class="scroll-revealed-content" id="scroll-revealed">
-              <p class="devanagari" style="color: var(--gold-dark); font-size: 1rem; font-weight: 600; margin-bottom: 6px;">|| शुभ विवाह ||</p>
+              <p class="devanagari"
+                style="color: var(--gold-dark); font-size: 1rem; font-weight: 600; margin-bottom: 6px;">|| शुभ विवाह ||
+              </p>
               <h3 class="save-date-main" data-i18n="save_date_main">Wednesday, 27th January 2027</h3>
               <p class="save-date-panchang" data-i18n="save_date_panchang">Miti Paush Krishna 6, Shake 1948</p>
               <div class="muhurat-pill" data-i18n="muhurat_pill">Muhurat: 12:34 PM (दुपारी १२ वा. ३४ मि.)</div>
@@ -269,10 +301,18 @@
 
               <div class="calendar-actions">
                 <button type="button" id="btn-download-ics" class="btn-luxury">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
                   <span data-i18n="btn_ics">Add to Calendar (.ics)</span>
                 </button>
-                <a id="btn-google-cal" class="btn-luxury btn-outline" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shubham+%26+Mrunal+Wedding+(Shubh+Vivah)&amp;dates=20270127T070400Z/20270127T113000Z&amp;details=Shubh+Vivah+of+Shubham+Avadhut+Kulkarni+%26+Mrunal+Mahesh+Kumbhojkar.+Muhurat+at+12:34+PM+IST.&amp;location=Shubhankaroti+Mangal+Karyalaya%2C+Tilawani%2C+Ichalkaranji+Road%2C+Dist.+Kolhapur%2C+Maharashtra" data-i18n="btn_gcal">
+                <a id="btn-google-cal" class="btn-luxury btn-outline" target="_blank" rel="noopener noreferrer"
+                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shubham+%26+Mrunal+Wedding+(Shubh+Vivah)&amp;dates=20270127T070400Z/20270127T113000Z&amp;details=Shubh+Vivah+of+Shubham+Avadhut+Kulkarni+%26+Mrunal+Mahesh+Kumbhojkar.+Muhurat+at+12:34+PM+IST.&amp;location=Shubhankaroti+Mangal+Karyalaya%2C+Tilawani%2C+Ichalkaranji+Road%2C+Dist.+Kolhapur%2C+Maharashtra"
+                  data-i18n="btn_gcal">
                   Google Calendar
                 </a>
               </div>
@@ -282,12 +322,17 @@
           <div class="scroll-rod"></div>
 
           <!-- Hanging Silk Tassel -->
-          <div id="tassel-trigger" class="tassel-trigger" role="button" tabindex="0" aria-label="Pull or Tap the Tassel to unroll the Save the Date scroll">
+          <div id="tassel-trigger" class="tassel-trigger" role="button" tabindex="0"
+            aria-label="Pull or Tap the Tassel to unroll the Save the Date scroll">
             <div class="tassel-cord"></div>
             <div class="tassel-knot"></div>
             <div class="tassel-skirt"></div>
             <div class="tassel-cue">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14" />
+                <path d="m19 12-7 7-7-7" />
+              </svg>
               <span data-i18n="tassel_cue">Pull or Tap the Tassel</span>
             </div>
           </div>
@@ -303,17 +348,20 @@
         <h2 class="section-title" data-i18n="title_fn">Wedding Functions</h2>
         <div class="ornate-divider">
           <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
-            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
-            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
-            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
-            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85" />
+            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65" />
+            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65" />
+            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round" />
           </svg>
         </div>
 
         <div class="fn-tabs" id="fn-tabs" role="tablist" aria-label="Select wedding function">
-          <button type="button" class="fn-tab-btn active" role="tab" aria-selected="true" data-fn-index="0" data-i18n="tab_sangeet">Sangeet</button>
-          <button type="button" class="fn-tab-btn" role="tab" aria-selected="false" data-fn-index="1" data-i18n="tab_vidhi">Vidhi</button>
-          <button type="button" class="fn-tab-btn" role="tab" aria-selected="false" data-fn-index="2" data-i18n="tab_muhurt">Muhurt</button>
+          <button type="button" class="fn-tab-btn active" role="tab" aria-selected="true" data-fn-index="0"
+            data-i18n="tab_sangeet">Sangeet</button>
+          <button type="button" class="fn-tab-btn" role="tab" aria-selected="false" data-fn-index="1"
+            data-i18n="tab_vidhi">Vidhi</button>
+          <button type="button" class="fn-tab-btn" role="tab" aria-selected="false" data-fn-index="2"
+            data-i18n="tab_muhurt">Muhurt</button>
         </div>
 
         <div class="carousel-3d-wrap" id="fn-carousel">
@@ -322,10 +370,12 @@
             <article class="fn-card active">
               <div class="fn-icon-wrap">
                 <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                  <path d="M22 46V20L44 15V41" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="17" cy="46" r="5" fill="#D4AF37" stroke="#047857" stroke-width="1.8"/>
-                  <circle cx="39" cy="41" r="5" fill="#D4AF37" stroke="#047857" stroke-width="1.8"/>
-                  <path d="M48 48C48 43 52 38 52 33C52 38 56 43 56 48C56 50.5 54.2 52 52 52C49.8 52 48 50.5 48 48Z" fill="#059669" fill-opacity="0.3" stroke="#047857" stroke-width="1.5"/>
+                  <path d="M22 46V20L44 15V41" stroke="#047857" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <circle cx="17" cy="46" r="5" fill="#D4AF37" stroke="#047857" stroke-width="1.8" />
+                  <circle cx="39" cy="41" r="5" fill="#D4AF37" stroke="#047857" stroke-width="1.8" />
+                  <path d="M48 48C48 43 52 38 52 33C52 38 56 43 56 48C56 50.5 54.2 52 52 52C49.8 52 48 50.5 48 48Z"
+                    fill="#059669" fill-opacity="0.3" stroke="#047857" stroke-width="1.5" />
                 </svg>
               </div>
               <h3 class="fn-title" data-i18n="fn1_title">Sangeet</h3>
@@ -357,9 +407,11 @@
             <article class="fn-card">
               <div class="fn-icon-wrap">
                 <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                  <circle cx="32" cy="32" r="20" fill="#F59E0B" fill-opacity="0.22"/>
-                  <path d="M32 12C35 18 39 20 45 18C43 24 45 28 51 32C45 36 43 40 45 46C39 44 35 46 32 52C29 46 25 44 19 46C21 40 19 36 13 32C19 28 21 24 19 18C25 20 29 18 32 12Z" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
-                  <circle cx="32" cy="32" r="7" fill="#FDE047" stroke="#D97706" stroke-width="1.5"/>
+                  <circle cx="32" cy="32" r="20" fill="#F59E0B" fill-opacity="0.22" />
+                  <path
+                    d="M32 12C35 18 39 20 45 18C43 24 45 28 51 32C45 36 43 40 45 46C39 44 35 46 32 52C29 46 25 44 19 46C21 40 19 36 13 32C19 28 21 24 19 18C25 20 29 18 32 12Z"
+                    fill="#F59E0B" stroke="#B45309" stroke-width="1.5" />
+                  <circle cx="32" cy="32" r="7" fill="#FDE047" stroke="#D97706" stroke-width="1.5" />
                 </svg>
               </div>
               <h3 class="fn-title" data-i18n="fn2_title">Vidhi</h3>
@@ -391,10 +443,12 @@
             <article class="fn-card">
               <div class="fn-icon-wrap">
                 <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                  <path d="M12 24L32 12L52 24" stroke="#6e1f2f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M18 24V50M46 24V50M12 50H52" stroke="#C5A059" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M32 30C35 34 37 37 37 40C37 43 34.8 45 32 45C29.2 45 27 43 27 40C27 37 29 34 32 30Z" fill="#EA580C" stroke="#6e1f2f" stroke-width="1.4"/>
-                  <path d="M26 46H38L36 50H28L26 46Z" fill="#D4AF37"/>
+                  <path d="M12 24L32 12L52 24" stroke="#6e1f2f" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M18 24V50M46 24V50M12 50H52" stroke="#C5A059" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M32 30C35 34 37 37 37 40C37 43 34.8 45 32 45C29.2 45 27 43 27 40C27 37 29 34 32 30Z"
+                    fill="#EA580C" stroke="#6e1f2f" stroke-width="1.4" />
+                  <path d="M26 46H38L36 50H28L26 46Z" fill="#D4AF37" />
                 </svg>
               </div>
               <h3 class="fn-title" data-i18n="fn3_title">Muhurt</h3>
@@ -417,7 +471,8 @@
                 </div>
               </div>
               <div class="theme-badge">
-                <span class="theme-swatch" style="background: linear-gradient(135deg, #6e1f2f, #FAF6F0, #D4AF37);"></span>
+                <span class="theme-swatch"
+                  style="background: linear-gradient(135deg, #6e1f2f, #FAF6F0, #D4AF37);"></span>
                 <span data-i18n="fn3_theme">Theme: Royal Maroon, Ivory &amp; Gold</span>
               </div>
             </article>
@@ -425,11 +480,17 @@
 
           <div class="carousel-controls">
             <button type="button" class="carousel-arrow" id="fn-prev" aria-label="Previous function">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
             </button>
             <div class="carousel-dots" id="fn-dots" aria-label="Function slides"></div>
             <button type="button" class="carousel-arrow" id="fn-next" aria-label="Next function">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </button>
           </div>
         </div>
@@ -444,81 +505,93 @@
         <h2 class="section-title" data-i18n="title_story">Our Story</h2>
         <div class="ornate-divider">
           <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
-            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
-            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
-            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
-            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85" />
+            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65" />
+            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65" />
+            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round" />
           </svg>
         </div>
 
         <div class="gallery-shell" id="gallery-shell">
           <div class="gallery-polaroid">
-          <div class="gallery-viewport">
-            <div class="gallery-track" id="gallery-track">
-              <div class="gallery-slide">
-                <img src="./asset/photos/DSC02141.jpg.jpeg" alt="Shubham and Mrunal — Two Hearts, One Promise" loading="lazy" />
-                <div class="gallery-fallback">
-                  <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
-                  <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/DSC02141.jpg.jpeg</p>
+            <div class="gallery-viewport">
+              <div class="gallery-track" id="gallery-track">
+                <div class="gallery-slide">
+                  <img src="./asset/photos/DSC02141.jpg.jpeg" alt="Shubham and Mrunal — Two Hearts, One Promise"
+                    loading="lazy" />
+                  <div class="gallery-fallback">
+                    <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
+                    <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/DSC02141.jpg.jpeg</p>
+                  </div>
+                  <div class="gallery-caption">
+                    <p data-i18n="cap_1">“Two hearts, one promise, and a lifetime of togetherness.”</p>
+                  </div>
                 </div>
-                <div class="gallery-caption"><p data-i18n="cap_1">“Two hearts, one promise, and a lifetime of togetherness.”</p></div>
-              </div>
 
-              <div class="gallery-slide">
-                <img src="./asset/photos/6B3A9544.JPG.jpeg" alt="Shubham and Mrunal — Every moment is sweeter together" loading="lazy" />
-                <div class="gallery-fallback">
-                  <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
-                  <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/6B3A9544.JPG.jpeg</p>
+                <div class="gallery-slide">
+                  <img src="./asset/photos/DSC01890.JPG.jpeg" alt="Shubham and Mrunal — Walking hand in hand"
+                    loading="lazy" />
+                  <div class="gallery-fallback">
+                    <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
+                    <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/DSC01890.JPG.jpeg</p>
+                  </div>
+                  <div class="gallery-caption">
+                    <p data-i18n="cap_3">“Walking hand in hand towards a blessed new beginning.”</p>
+                  </div>
                 </div>
-                <div class="gallery-caption"><p data-i18n="cap_2">“In every smile, we found our forever.”</p></div>
-              </div>
 
-              <div class="gallery-slide">
-                <img src="./asset/photos/DSC01890.JPG.jpeg" alt="Shubham and Mrunal — Walking hand in hand" loading="lazy" />
-                <div class="gallery-fallback">
-                  <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
-                  <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/DSC01890.JPG.jpeg</p>
+                <div class="gallery-slide">
+                  <img src="./asset/photos/DSC02039.JPG.jpeg"
+                    alt="Shubham and Mrunal — Surrounded by love and blessings" loading="lazy" />
+                  <div class="gallery-fallback">
+                    <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
+                    <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/DSC02039.JPG.jpeg</p>
+                  </div>
+                  <div class="gallery-caption">
+                    <p data-i18n="cap_4">“Written in the stars, sealed with our families’ blessings.”</p>
+                  </div>
                 </div>
-                <div class="gallery-caption"><p data-i18n="cap_3">“Walking hand in hand towards a blessed new beginning.”</p></div>
-              </div>
 
-              <div class="gallery-slide">
-                <img src="./asset/photos/DSC02039.JPG.jpeg" alt="Shubham and Mrunal — Surrounded by love and blessings" loading="lazy" />
-                <div class="gallery-fallback">
-                  <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
-                  <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/DSC02039.JPG.jpeg</p>
+                <div class="gallery-slide">
+                  <img src="./asset/photos/DSC02094.JPG.jpeg" alt="Shubham and Mrunal — Countdown to forever"
+                    loading="lazy" />
+                  <div class="gallery-fallback">
+                    <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
+                    <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/DSC02094.JPG.jpeg</p>
+                  </div>
+                  <div class="gallery-caption">
+                    <p data-i18n="cap_5">“Counting down the days until we say I do — 27.01.2027.”</p>
+                  </div>
                 </div>
-                <div class="gallery-caption"><p data-i18n="cap_4">“Written in the stars, sealed with our families’ blessings.”</p></div>
-              </div>
 
-              <div class="gallery-slide">
-                <img src="./asset/photos/DSC02094.JPG.jpeg" alt="Shubham and Mrunal — Countdown to forever" loading="lazy" />
-                <div class="gallery-fallback">
-                  <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
-                  <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/DSC02094.JPG.jpeg</p>
+                <div class="gallery-slide">
+                  <img src="./asset/photos/DSC02108.JPG.jpeg" alt="Shubham and Mrunal — Forever begins here"
+                    loading="lazy" />
+                  <div class="gallery-fallback">
+                    <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
+                    <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/DSC02108.JPG.jpeg</p>
+                  </div>
+                  <div class="gallery-caption">
+                    <p data-i18n="cap_6">“A celebration of love, tradition, and endless joy.”</p>
+                  </div>
                 </div>
-                <div class="gallery-caption"><p data-i18n="cap_5">“Counting down the days until we say I do — 27.01.2027.”</p></div>
-              </div>
-
-              <div class="gallery-slide">
-                <img src="./asset/photos/DSC02108.JPG.jpeg" alt="Shubham and Mrunal — Forever begins here" loading="lazy" />
-                <div class="gallery-fallback">
-                  <p class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Shubham &amp; Mrunal</p>
-                  <p style="font-size: 0.8rem; opacity: 0.8;">asset/photos/DSC02108.JPG.jpeg</p>
-                </div>
-                <div class="gallery-caption"><p data-i18n="cap_6">“A celebration of love, tradition, and endless joy.”</p></div>
               </div>
             </div>
-          </div>
           </div>
 
           <div class="carousel-controls">
             <button type="button" class="carousel-arrow" id="gal-prev" aria-label="Previous photo">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
             </button>
             <div class="carousel-dots" id="gal-dots" aria-label="Photo slides"></div>
             <button type="button" class="carousel-arrow" id="gal-next" aria-label="Next photo">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </button>
           </div>
         </div>
@@ -530,25 +603,40 @@
       <canvas id="gold-particles" aria-hidden="true"></canvas>
 
       <svg class="toran-banner" viewBox="0 0 1200 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <path d="M0 10 Q150 65 300 10 Q450 65 600 10 Q750 65 900 10 Q1050 65 1200 10" stroke="#D4AF37" stroke-width="3" fill="none"/>
+        <path d="M0 10 Q150 65 300 10 Q450 65 600 10 Q750 65 900 10 Q1050 65 1200 10" stroke="#D4AF37" stroke-width="3"
+          fill="none" />
         <g fill="#F59E0B">
-          <circle cx="75" cy="30" r="10"/><circle cx="150" cy="40" r="12"/><circle cx="225" cy="30" r="10"/>
-          <circle cx="375" cy="30" r="10"/><circle cx="450" cy="40" r="12"/><circle cx="525" cy="30" r="10"/>
-          <circle cx="675" cy="30" r="10"/><circle cx="750" cy="40" r="12"/><circle cx="825" cy="30" r="10"/>
-          <circle cx="975" cy="30" r="10"/><circle cx="1050" cy="40" r="12"/><circle cx="1125" cy="30" r="10"/>
+          <circle cx="75" cy="30" r="10" />
+          <circle cx="150" cy="40" r="12" />
+          <circle cx="225" cy="30" r="10" />
+          <circle cx="375" cy="30" r="10" />
+          <circle cx="450" cy="40" r="12" />
+          <circle cx="525" cy="30" r="10" />
+          <circle cx="675" cy="30" r="10" />
+          <circle cx="750" cy="40" r="12" />
+          <circle cx="825" cy="30" r="10" />
+          <circle cx="975" cy="30" r="10" />
+          <circle cx="1050" cy="40" r="12" />
+          <circle cx="1125" cy="30" r="10" />
         </g>
         <g fill="#FDE047">
-          <circle cx="150" cy="60" r="7"/><circle cx="450" cy="60" r="7"/><circle cx="750" cy="60" r="7"/><circle cx="1050" cy="60" r="7"/>
+          <circle cx="150" cy="60" r="7" />
+          <circle cx="450" cy="60" r="7" />
+          <circle cx="750" cy="60" r="7" />
+          <circle cx="1050" cy="60" r="7" />
         </g>
         <g fill="#15803D">
-          <path d="M300 10 L292 32 L308 32 Z"/><path d="M600 10 L592 32 L608 32 Z"/><path d="M900 10 L892 32 L908 32 Z"/>
+          <path d="M300 10 L292 32 L308 32 Z" />
+          <path d="M600 10 L592 32 L608 32 Z" />
+          <path d="M900 10 L892 32 L908 32 Z" />
         </g>
       </svg>
 
       <div class="container gsap-reveal">
         <div class="blessings-card">
           <div class="chapter-badge chapter-badge--light" data-i18n="ch_5">V &middot; Blessings</div>
-          <p class="section-kicker" data-i18n="kicker_blessings" style="color: var(--gold-light);">Heartfelt Blessings</p>
+          <p class="section-kicker" data-i18n="kicker_blessings" style="color: var(--gold-light);">Heartfelt Blessings
+          </p>
           <p class="special-note-marathi gold-shimmer">
             “आपली उपस्थिती हाच मोलाचा आहेर — कृपया आहेर किंवा पुष्पगुच्छ आणू नये.”
           </p>
@@ -557,12 +645,15 @@
           </p>
 
           <div class="ornate-divider">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#D4AF37" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#D4AF37" aria-hidden="true">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+            </svg>
           </div>
 
           <p class="family-closing" data-i18n-html="family_closing">
             With love and warm regards,<br />
-            <strong>Sau. Shraddha Avadhut Kulkarni</strong>, <strong>Shri. Avadhut Bapurao Kulkarni</strong>, <strong>Smt. Vandana Bapurao Kulkarni</strong>,<br />
+            <strong>Sau. Shraddha Avadhut Kulkarni</strong>, <strong>Shri. Avadhut Bapurao Kulkarni</strong>,
+            <strong>Smt. Vandana Bapurao Kulkarni</strong>,<br />
             and the entire <strong>Kulkarni, Jamdar, Padhye, Dixit, and Kotekar</strong> families.
           </p>
         </div>
@@ -577,51 +668,69 @@
         <h2 class="section-title" data-i18n="title_venue">The Royal Venue</h2>
         <div class="ornate-divider">
           <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
-            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85"/>
-            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
-            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65"/>
-            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" fill-opacity="0.85" />
+            <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#C5A059" fill-opacity="0.65" />
+            <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#C5A059" fill-opacity="0.65" />
+            <path d="M9 19H23" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round" />
           </svg>
         </div>
 
         <div class="venue-card">
           <div>
             <h3 class="venue-name" data-i18n="venue_name">Shubhankaroti Mangal Karyalaya</h3>
-            <p data-i18n="venue_hall" style="font-weight: 600; color: var(--gold-dark); font-size: 0.92rem; margin-bottom: 10px;">
+            <p data-i18n="venue_hall"
+              style="font-weight: 600; color: var(--gold-dark); font-size: 0.92rem; margin-bottom: 10px;">
               Multipurpose Hall (Dandage Bandhu)
             </p>
             <p class="venue-address" id="venue-address-text" data-i18n="venue_addr">
-              Gat No. 5, Near Auto Assemblies, Laxmi Industrial Estate Road, Tilawani, Ichalkaranji Road, Dist. Kolhapur, Maharashtra
+              Gat No. 5, Near Auto Assemblies, Laxmi Industrial Estate Road, Tilawani, Ichalkaranji Road, Dist.
+              Kolhapur, Maharashtra
             </p>
 
             <div class="venue-actions">
-              <a class="btn-luxury" href="https://maps.google.com/?q=Shubhankaroti+Mangal+Karyalaya+Tilawani+Ichalkaranji+Road+Kolhapur" target="_blank" rel="noopener noreferrer">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <a class="btn-luxury"
+                href="https://maps.google.com/?q=Shubhankaroti+Mangal+Karyalaya+Tilawani+Ichalkaranji+Road+Kolhapur"
+                target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                </svg>
                 <span data-i18n="btn_directions">Get Directions</span>
               </a>
               <button type="button" id="btn-copy-address" class="btn-luxury btn-outline">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
                 <span data-i18n="btn_copy">Copy Address</span>
               </button>
             </div>
           </div>
 
           <!-- Illustrated Map Card -->
-          <a class="map-illustrated-card" href="https://maps.google.com/?q=Shubhankaroti+Mangal+Karyalaya+Tilawani+Ichalkaranji+Road+Kolhapur" target="_blank" rel="noopener noreferrer" aria-label="Open Shubhankaroti Mangal Karyalaya in Google Maps">
-            <svg width="100%" height="100%" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-              <path d="M0 155 Q180 120 340 135 T600 95" stroke="#D4AF37" stroke-width="8" stroke-opacity="0.45"/>
-              <path d="M0 155 Q180 120 340 135 T600 95" stroke="#FAF6F0" stroke-width="3"/>
-              <path d="M210 0 Q260 95 290 220" stroke="#C5A059" stroke-width="6" stroke-opacity="0.4"/>
-              <path d="M210 0 Q260 95 290 220" stroke="#FAF6F0" stroke-width="2"/>
-              <text x="55" y="132" fill="#5E3A42" font-family="Montserrat" font-size="11" font-weight="600">Kolhapur</text>
-              <text x="415" y="92" fill="#5E3A42" font-family="Montserrat" font-size="11" font-weight="600">Ichalkaranji Road</text>
-              <text x="225" y="196" fill="#5E3A42" font-family="Montserrat" font-size="11" font-weight="600">Laxmi Industrial Estate Rd</text>
+          <a class="map-illustrated-card"
+            href="https://maps.google.com/?q=Shubhankaroti+Mangal+Karyalaya+Tilawani+Ichalkaranji+Road+Kolhapur"
+            target="_blank" rel="noopener noreferrer" aria-label="Open Shubhankaroti Mangal Karyalaya in Google Maps">
+            <svg width="100%" height="100%" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" fill="none"
+              aria-hidden="true">
+              <path d="M0 155 Q180 120 340 135 T600 95" stroke="#D4AF37" stroke-width="8" stroke-opacity="0.45" />
+              <path d="M0 155 Q180 120 340 135 T600 95" stroke="#FAF6F0" stroke-width="3" />
+              <path d="M210 0 Q260 95 290 220" stroke="#C5A059" stroke-width="6" stroke-opacity="0.4" />
+              <path d="M210 0 Q260 95 290 220" stroke="#FAF6F0" stroke-width="2" />
+              <text x="55" y="132" fill="#5E3A42" font-family="Montserrat" font-size="11"
+                font-weight="600">Kolhapur</text>
+              <text x="415" y="92" fill="#5E3A42" font-family="Montserrat" font-size="11" font-weight="600">Ichalkaranji
+                Road</text>
+              <text x="225" y="196" fill="#5E3A42" font-family="Montserrat" font-size="11" font-weight="600">Laxmi
+                Industrial Estate Rd</text>
             </svg>
             <div class="map-pin-wrap">
               <div class="map-pin-pulse"></div>
-              <svg width="38" height="38" viewBox="0 0 24 24" fill="#6e1f2f" stroke="#D4AF37" stroke-width="1.6" aria-hidden="true">
-                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/>
-                <circle cx="12" cy="10" r="2.5" fill="#F5E6B3"/>
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="#6e1f2f" stroke="#D4AF37" stroke-width="1.6"
+                aria-hidden="true">
+                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" />
+                <circle cx="12" cy="10" r="2.5" fill="#F5E6B3" />
               </svg>
               <span class="map-badge-label" data-i18n="map_badge">Tap to Open Google Maps</span>
             </div>
@@ -635,24 +744,24 @@
       <div class="container gsap-reveal">
         <div class="closing-box">
           <svg class="corner-floral tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
-            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6"/>
-            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9"/>
+            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85" />
+            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6" />
+            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9" />
           </svg>
           <svg class="corner-floral tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
-            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6"/>
-            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9"/>
+            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85" />
+            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6" />
+            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9" />
           </svg>
           <svg class="corner-floral bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
-            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6"/>
-            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9"/>
+            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85" />
+            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6" />
+            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9" />
           </svg>
           <svg class="corner-floral br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85"/>
-            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6"/>
-            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9"/>
+            <path d="M4 4C20 4 30 14 34 26C22 24 12 16 4 4Z" fill="#D4AF37" fill-opacity="0.85" />
+            <path d="M4 4C4 20 14 30 26 34C24 22 16 12 4 4Z" fill="#F5E6B3" fill-opacity="0.6" />
+            <circle cx="14" cy="14" r="4" fill="#F8E8EC" fill-opacity="0.9" />
           </svg>
 
           <div class="colophon-crest" aria-hidden="true">S &amp; M</div>
@@ -665,10 +774,10 @@
 
           <div class="ornate-divider">
             <svg width="26" height="20" viewBox="0 0 32 24" fill="none" aria-hidden="true">
-              <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37"/>
-              <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#F5E6B3" fill-opacity="0.8"/>
-              <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#F5E6B3" fill-opacity="0.8"/>
-              <path d="M9 19H23" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M16 3C13.5 7.5 13 12.5 16 17C19 12.5 18.5 7.5 16 3Z" fill="#D4AF37" />
+              <path d="M16 17C11.5 15.5 8 11.5 7 6.5C11 7.5 14 11 16 17Z" fill="#F5E6B3" fill-opacity="0.8" />
+              <path d="M16 17C20.5 15.5 24 11.5 25 6.5C21 7.5 18 11 16 17Z" fill="#F5E6B3" fill-opacity="0.8" />
+              <path d="M9 19H23" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round" />
             </svg>
           </div>
 
@@ -683,6 +792,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
 
-  <script defer src="./script.js?v=6"></script>
+  <script defer src="./script.js?v=9"></script>
 </body>
+
 </html>

@@ -1,5 +1,17 @@
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.scrollTo(0, 0);
+
 window.addEventListener('DOMContentLoaded', function () {
   'use strict';
+
+  window.scrollTo(0, 0);
+  window.addEventListener('pageshow', function () {
+    if (!document.getElementById('page-book').classList.contains('dismissed')) {
+      window.scrollTo(0, 0);
+    }
+  });
 
   const hasGSAP = typeof window.gsap !== 'undefined';
   if (hasGSAP && typeof window.ScrollTrigger !== 'undefined') {
